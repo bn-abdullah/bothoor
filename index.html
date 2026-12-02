@@ -58,7 +58,7 @@ main{margin-top:-34px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip b{font-weight:600;opacity:.7}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:14px}
-input[type=search],input[type=password],input[type=text]{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%}
+input[type=search],input[type=password],input[type=text],input[type=email]{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%}
 .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--green);color:#fff}
 .grp{border-top:4px solid var(--gc,var(--green));padding-top:12px;margin-bottom:26px}
@@ -90,7 +90,10 @@ input[type=search],input[type=password],input[type=text]{font:inherit;font-size:
 .fig .msg{position:absolute;inset:auto 16px 14px;color:var(--mute);font-size:14px;text-align:center}
 details{margin:26px 0 10px;border-top:1px solid var(--line);padding-top:14px}
 details h3{font-size:15px;margin:18px 0 4px}
-summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+summary{cursor:pointer;color:var(--mute);display:block;padding:11px 0;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:' ▾';opacity:.6}details[open]>summary::after{content:' ▴'}
+.af{display:grid;gap:10px;margin-top:6px}[hidden]{display:none!important}.af label{font-size:14px;color:var(--mute)}.af h3{margin:4px 0 0;font-size:18px;color:var(--ink)}
+.okbox{background:light-dark(#e7f6ec,#143222);color:light-dark(#14502f,#b8ecc9);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6}.okbox b{display:block;font-size:17px;margin-bottom:4px}
+.bad{color:#c0392b;font-size:14px}.links{display:flex;gap:16px;flex-wrap:wrap}
 .bk textarea{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:90px;background:var(--card);margin:10px 0;font-size:14px}
 .note{font-size:13px;color:var(--mute)}
 input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
@@ -154,9 +157,28 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
  <details id="acct"><summary id="acctSum"></summary>
   <div id="acctOut">
    <p class="note" data-i="acctP"></p>
-   <div class="row" style="margin-bottom:8px"><input type="text" id="aEmail" inputmode="email" autocomplete="username" dir="ltr" data-ip="email" data-ia="email"></div>
-   <div class="row" style="margin-bottom:8px"><input type="password" id="aPass" autocomplete="current-password" dir="ltr" data-ip="pass" data-ia="pass"></div>
-   <div class="row"><button class="pri" id="aIn" data-i="signIn"></button><button id="aUp" data-i="signUp"></button><button class="lk" id="aForgot" data-i="forgot"></button></div>
+   <form class="af" id="fIn" novalidate>
+    <h3 data-i="signIn"></h3>
+    <label for="aEmail" data-i="email"></label><input type="email" id="aEmail" autocomplete="username" dir="ltr" inputmode="email">
+    <label for="aPass" data-i="pass"></label><input type="password" id="aPass" autocomplete="current-password" dir="ltr">
+    <button class="pri" type="submit" id="aIn" data-i="signIn"></button>
+    <div class="links"><button class="lk" type="button" data-mode="up" data-i="toUp"></button><button class="lk" type="button" data-mode="forgot" data-i="forgot"></button></div>
+   </form>
+   <form class="af" id="fUp" novalidate hidden>
+    <h3 data-i="upH"></h3>
+    <label for="uEmail" data-i="email"></label><input type="email" id="uEmail" autocomplete="username" dir="ltr" inputmode="email">
+    <label for="uPass" data-i="pass"></label><input type="password" id="uPass" autocomplete="new-password" dir="ltr" data-ip="passRule">
+    <label for="uPass2" data-i="pass2"></label><input type="password" id="uPass2" autocomplete="new-password" dir="ltr">
+    <button class="pri" type="submit" id="aUp" data-i="createAcct"></button>
+    <div class="links"><button class="lk" type="button" data-mode="in" data-i="toIn"></button></div>
+   </form>
+   <form class="af" id="fForgot" novalidate hidden>
+    <h3 data-i="forgotH"></h3>
+    <p class="note" data-i="forgotP"></p>
+    <label for="fEmail" data-i="email"></label><input type="email" id="fEmail" autocomplete="username" dir="ltr" inputmode="email">
+    <button class="pri" type="submit" id="aForgot" data-i="sendLink"></button>
+    <div class="links"><button class="lk" type="button" data-mode="in" data-i="toIn"></button></div>
+   </form>
   </div>
   <div id="acctRec" hidden>
    <p class="note" data-i="recoverP"></p>
@@ -166,7 +188,8 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
    <p id="aWho"></p>
    <div class="row"><button class="pri" id="aSync" data-i="syncNow"></button><button id="aOut" data-i="signOut"></button></div>
   </div>
-  <p class="note" id="acctMsg" role="status"></p>
+  <div class="okbox" id="aDone" hidden></div>
+  <p class="note" id="acctMsg" role="status" aria-live="polite"></p>
  </details>
  <details id="aiSet"><summary data-i="aiSet"></summary>
   <p class="note" id="aiStat"></p>
@@ -229,7 +252,7 @@ joined:n=>`انزرعت وانضافت لـ «${n}».`,newSeed:'انزرعت. ب
 stageNow:s=>`صارت: ${s}`,deleted:'انحذفت الفكرة',unlinked:'فكّيت الارتباط',copied:'انسخت كل الأفكار',selectCopy:'حدد النص في المربع وانسخه',noDl:'التنزيل غير متاح هنا، استخدم النسخ',imported:n=>`انضافت ${n} فكرة`,badImport:'النص ما هو نسخة احتياطية صحيحة',
 dated:(a,b)=>`انزرعت ${a} · آخر تعديل ${b}`,today:'اليوم',yest:'أمس',daysAgo:d=>`قبل ${d} يوم`,
 mapNone:'ازرع أفكار أول، وبتظهر هنا.',mapMsg:'كل دائرة فكرة ولونها مجموعتها، والخطوط تربط الأفكار القريبة في المعنى.',mapNoEdge:'لما تتقارب أفكارك في المعنى، بتظهر الخطوط هنا.',
-stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',acct:'الحساب والمزامنة',acctOff:'غير مسجّل',acctOn:'مسجّل',acctP:'سجّل دخول عشان تنحفظ أفكارك أونلاين وتلقاها في أي جهاز. التطبيق يضل يشتغل بدون نت، والمزامنة تصير لما يكون فيه نت.',email:'الإيميل',pass:'كلمة المرور',signIn:'دخول',signUp:'حساب جديد',forgot:'نسيت كلمة المرور؟',signOut:'خروج',syncNow:'زامن الحين',newPass:'كلمة مرور جديدة',savePass:'احفظها',signedAs:e=>`مسجّل باسم ${e}`,lastSync:x=>`آخر مزامنة: ${x}`,neverSync:'ما تمت مزامنة للحين.',syncing:'أزامن…',offlineSync:'ما في نت الحين، بزامن لما يرجع.',syncErr:'تعذّرت المزامنة: ',needCreds:'اكتب الإيميل وكلمة المرور.',needEmail:'اكتب إيميلك أول.',badLogin:'الإيميل أو كلمة المرور غلط.',confirmFirst:'أكّد إيميلك أول من الرسالة اللي وصلتك.',checkEmail:'وصلتك رسالة على الإيميل. افتح الرابط اللي فيها عشان تأكد حسابك.',resetSent:'أرسلت لك رابط لتغيير كلمة المرور على إيميلك.',recoverP:'اكتب كلمة مرور جديدة لحسابك.',passChanged:'تغيّرت كلمة المرور، وأنت مسجّل دخول.',passShort:'كلمة المرور لازم تكون ٨ أحرف أو أكثر.',loadFail:'ما قدرت أحمّل نظام الحساب، تأكد من النت.',justNow:'الحين',minsAgo:n=>`قبل ${n} دقيقة`,hoursAgo:n=>`قبل ${n} ساعة`,signedOut:'سجّلت خروج. أفكارك تضل على هذا الجهاز.',makePlan:'حوّلها لخطة',planBusy:'Claude يقرأ أفكار المجموعة ويجهّز الخطة…',planNeedKey:'الخطط تشتغل لما تسجّل دخول.',needKey:'حط مفتاح Claude هنا أول عشان أقدر أسوي الخطط والعناوين.',goal:'الهدف',nextStep:'ابدأ اليوم بـ:',doneOf:(a,b)=>`أنجزت ${a} من ${b}`,allDone:'أنجزت كل الخطوات، فكرتك صارت واقع.',planStale:'انضافت أفكار جديدة بعد الخطة.',updatePlan:'حدّث الخطة',notYet:'الصورة ما اكتملت للحين',askH:'أسئلة تساعدك تكمّل الفكرة. اضغط على سؤال وجاوبه كفكرة جديدة:',tryAgain:'حاول مرة ثانية',planErr:'ما قدرت أسوي الخطة: ',
+stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',acct:'الحساب والمزامنة',toUp:'ما عندك حساب؟ سوّ حساب جديد',toIn:'عندي حساب، أبي أسجّل دخول',upH:'حساب جديد',pass2:'تأكيد كلمة المرور',passRule:'٨ أحرف أو أكثر',createAcct:'أنشئ الحساب',forgotH:'استرجاع كلمة المرور',forgotP:'اكتب إيميل حسابك، ونرسل لك رابط تغيّر فيه كلمة المرور.',sendLink:'أرسل الرابط',passMismatch:'كلمة المرور والتأكيد مو متطابقين.',badEmail:'الإيميل مو صحيح.',created:e=>`<b>تم إنشاء حسابك ✓</b>أرسلنا رسالة تأكيد إلى <span dir="ltr">${e}</span>. افتحها واضغط الرابط اللي فيها، وبعدها ارجع هنا وسجّل دخول. وإذا ما لقيتها، شوف مجلد الـ Spam.`,createdIn:'<b>تم إنشاء حسابك ✓</b>وأنت الحين مسجّل دخول، وأفكارك بتتزامن.',sent:e=>`<b>تم الإرسال ✓</b>أرسلنا رابط تغيير كلمة المرور إلى <span dir="ltr">${e}</span>.`,welcome:'تم تسجيل دخولك ✓',wait:'استنى شوي قبل ما تحاول مرة ثانية، الخادم يسمح بطلب كل دقيقة تقريباً.',exists:'هذا الإيميل عنده حساب من قبل. سجّل دخول، أو استرجع كلمة المرور.',tooMany:'محاولات كثيرة. انتظر شوي وحاول مرة ثانية.',busyW:'لحظة…',acctOff:'غير مسجّل',acctOn:'مسجّل',acctP:'سجّل دخول عشان تنحفظ أفكارك أونلاين وتلقاها في أي جهاز. التطبيق يضل يشتغل بدون نت، والمزامنة تصير لما يكون فيه نت.',email:'الإيميل',pass:'كلمة المرور',signIn:'دخول',signUp:'حساب جديد',forgot:'نسيت كلمة المرور؟',signOut:'خروج',syncNow:'زامن الحين',newPass:'كلمة مرور جديدة',savePass:'احفظها',signedAs:e=>`مسجّل باسم ${e}`,lastSync:x=>`آخر مزامنة: ${x}`,neverSync:'ما تمت مزامنة للحين.',syncing:'أزامن…',offlineSync:'ما في نت الحين، بزامن لما يرجع.',syncErr:'تعذّرت المزامنة: ',needCreds:'اكتب الإيميل وكلمة المرور.',needEmail:'اكتب إيميلك أول.',badLogin:'الإيميل أو كلمة المرور غلط.',confirmFirst:'أكّد إيميلك أول من الرسالة اللي وصلتك.',checkEmail:'وصلتك رسالة على الإيميل. افتح الرابط اللي فيها عشان تأكد حسابك.',resetSent:'أرسلت لك رابط لتغيير كلمة المرور على إيميلك.',recoverP:'اكتب كلمة مرور جديدة لحسابك.',passChanged:'تغيّرت كلمة المرور، وأنت مسجّل دخول.',passShort:'كلمة المرور لازم تكون ٨ أحرف أو أكثر.',loadFail:'ما قدرت أحمّل نظام الحساب، تأكد من النت.',justNow:'الحين',minsAgo:n=>`قبل ${n} دقيقة`,hoursAgo:n=>`قبل ${n} ساعة`,signedOut:'سجّلت خروج. أفكارك تضل على هذا الجهاز.',makePlan:'حوّلها لخطة',planBusy:'Claude يقرأ أفكار المجموعة ويجهّز الخطة…',planNeedKey:'الخطط تشتغل لما تسجّل دخول.',needKey:'حط مفتاح Claude هنا أول عشان أقدر أسوي الخطط والعناوين.',goal:'الهدف',nextStep:'ابدأ اليوم بـ:',doneOf:(a,b)=>`أنجزت ${a} من ${b}`,allDone:'أنجزت كل الخطوات، فكرتك صارت واقع.',planStale:'انضافت أفكار جديدة بعد الخطة.',updatePlan:'حدّث الخطة',notYet:'الصورة ما اكتملت للحين',askH:'أسئلة تساعدك تكمّل الفكرة. اضغط على سؤال وجاوبه كفكرة جديدة:',tryAgain:'حاول مرة ثانية',planErr:'ما قدرت أسوي الخطة: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']},
 en:{app:'Bothoor',sub:'Write whatever comes to mind. We’ll sort it out.',capPh:'Write your idea… in English or عربي',plant:'Plant it',hint0:'Saved on this device only',
 warn:'Storage is unavailable in this window, so your ideas won’t survive closing it. Copy a backup below.',
@@ -252,7 +275,7 @@ joined:n=>`Planted and added to “${n}”.`,newSeed:'Planted. It’ll join a gr
 stageNow:s=>`Now: ${s}`,deleted:'Idea deleted',unlinked:'Unlinked',copied:'Copied all ideas',selectCopy:'Select the text in the box and copy it',noDl:'Downloads aren’t available here; use Copy',imported:n=>`Added ${n} ideas`,badImport:'That text isn’t a valid backup',
 dated:(a,b)=>`Planted ${a} · edited ${b}`,today:'today',yest:'yesterday',daysAgo:d=>`${d} days ago`,
 mapNone:'Plant some ideas first and they’ll show here.',mapMsg:'Each dot is an idea, coloured by its group; lines join ideas close in meaning.',mapNoEdge:'When your ideas get close in meaning, lines will appear here.',
-stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',acct:'Account & sync',acctOff:'signed out',acctOn:'signed in',acctP:'Sign in so your ideas are saved online and show up on any device. The app keeps working offline; syncing happens whenever you’re online.',email:'Email',pass:'Password',signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',signOut:'Sign out',syncNow:'Sync now',newPass:'New password',savePass:'Save it',signedAs:e=>`Signed in as ${e}`,lastSync:x=>`Last sync: ${x}`,neverSync:'Not synced yet.',syncing:'Syncing…',offlineSync:'You’re offline; I’ll sync when you’re back.',syncErr:'Sync failed: ',needCreds:'Enter your email and password.',needEmail:'Enter your email first.',badLogin:'Wrong email or password.',confirmFirst:'Confirm your email first using the message we sent you.',checkEmail:'We sent you an email. Open the link in it to confirm your account.',resetSent:'We emailed you a link to reset your password.',recoverP:'Type a new password for your account.',passChanged:'Password changed, and you’re signed in.',passShort:'Password must be at least 8 characters.',loadFail:'Couldn’t load the account system; check your connection.',justNow:'just now',minsAgo:n=>`${n} min ago`,hoursAgo:n=>`${n} h ago`,signedOut:'Signed out. Your ideas stay on this device.',makePlan:'Turn into a plan',planBusy:'Claude is reading this group and drafting a plan…',planNeedKey:'Plans work once you sign in.',needKey:'Add a Claude key here first so I can make plans and titles.',goal:'Goal',nextStep:'Start today with:',doneOf:(a,b)=>`${a} of ${b} done`,allDone:'Every step done — your idea is real now.',planStale:'New ideas joined after this plan.',updatePlan:'Update plan',notYet:'The picture isn’t complete yet',askH:'Questions to help you finish the idea. Tap one and answer it as a new idea:',tryAgain:'Try again',planErr:'Couldn’t make the plan: ',
+stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',acct:'Account & sync',toUp:'No account? Create one',toIn:'I have an account — sign in',upH:'New account',pass2:'Confirm password',passRule:'8 characters or more',createAcct:'Create account',forgotH:'Reset your password',forgotP:'Enter your account email and we’ll send you a link to set a new password.',sendLink:'Send link',passMismatch:'The passwords don’t match.',badEmail:'That email doesn’t look right.',created:e=>`<b>Account created ✓</b>We sent a confirmation email to <span dir="ltr">${e}</span>. Open it and tap the link, then come back here and sign in. Check your spam folder if you can’t find it.`,createdIn:'<b>Account created ✓</b>You’re signed in and your ideas will sync.',sent:e=>`<b>Sent ✓</b>We emailed a password reset link to <span dir="ltr">${e}</span>.`,welcome:'You’re signed in ✓',wait:'Please wait a bit before trying again; the server allows about one request per minute.',exists:'This email already has an account. Sign in, or reset your password.',tooMany:'Too many attempts. Wait a little and try again.',busyW:'One moment…',acctOff:'signed out',acctOn:'signed in',acctP:'Sign in so your ideas are saved online and show up on any device. The app keeps working offline; syncing happens whenever you’re online.',email:'Email',pass:'Password',signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',signOut:'Sign out',syncNow:'Sync now',newPass:'New password',savePass:'Save it',signedAs:e=>`Signed in as ${e}`,lastSync:x=>`Last sync: ${x}`,neverSync:'Not synced yet.',syncing:'Syncing…',offlineSync:'You’re offline; I’ll sync when you’re back.',syncErr:'Sync failed: ',needCreds:'Enter your email and password.',needEmail:'Enter your email first.',badLogin:'Wrong email or password.',confirmFirst:'Confirm your email first using the message we sent you.',checkEmail:'We sent you an email. Open the link in it to confirm your account.',resetSent:'We emailed you a link to reset your password.',recoverP:'Type a new password for your account.',passChanged:'Password changed, and you’re signed in.',passShort:'Password must be at least 8 characters.',loadFail:'Couldn’t load the account system; check your connection.',justNow:'just now',minsAgo:n=>`${n} min ago`,hoursAgo:n=>`${n} h ago`,signedOut:'Signed out. Your ideas stay on this device.',makePlan:'Turn into a plan',planBusy:'Claude is reading this group and drafting a plan…',planNeedKey:'Plans work once you sign in.',needKey:'Add a Claude key here first so I can make plans and titles.',goal:'Goal',nextStep:'Start today with:',doneOf:(a,b)=>`${a} of ${b} done`,allDone:'Every step done — your idea is real now.',planStale:'New ideas joined after this plan.',updatePlan:'Update plan',notYet:'The picture isn’t complete yet',askH:'Questions to help you finish the idea. Tap one and answer it as a new idea:',tryAgain:'Try again',planErr:'Couldn’t make the plan: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']}};
 
 /* ---------- الحالة ---------- */
@@ -398,7 +421,7 @@ S.sync=S.sync||{at:EPOCH,h:{}};
 const SY={sb:null,user:null,busy:false,again:false,timer:0,msg:'',recovery:false,loading:null};
 function sb(){if(SY.sb)return Promise.resolve(SY.sb);if(SY.loading)return SY.loading;
  SY.loading=import(SB_LIB).then(m=>{const c=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
-  c.auth.onAuthStateChange((ev,ses)=>{SY.user=ses&&ses.user||null;keyUI();if(SY.user)titleSoon(2500);if(ev==='PASSWORD_RECOVERY'){SY.recovery=true;$('acct').open=true}acctUI();if(SY.user&&ev!=='SIGNED_OUT')syncSoon(400)});
+  c.auth.onAuthStateChange((ev,ses)=>{const was=!!SY.user;SY.user=ses&&ses.user||null;if(!was&&SY.user&&ev==='SIGNED_IN'&&/access_token/.test(location.hash)){$('acct').open=true;setTimeout(()=>done(t('createdIn')),50)}keyUI();if(SY.user)titleSoon(2500);if(ev==='PASSWORD_RECOVERY'){SY.recovery=true;$('acct').open=true}acctUI();if(SY.user&&ev!=='SIGNED_OUT')syncSoon(400)});
   SY.sb=c;return c}).catch(e=>{SY.loading=null;throw e});return SY.loading}
 const hasSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
 const ideaData=i=>{const{_v,_t0,sample,...d}=i;return d};
@@ -437,13 +460,26 @@ function acctUI(){const u=SY.user;$('acctSum').textContent=t('acct')+' · '+(u?t
  if(u)$('aWho').textContent=t('signedAs',u.email||'');
  $('acctMsg').textContent=SY.msg||(u&&!SY.recovery?(S.sync.last?t('lastSync',since(S.sync.last)):t('neverSync')):'')}
 const amsg=m=>{SY.msg=m;acctUI()};
-const authErr=e=>{const m=String(e&&e.message||e);return /invalid login/i.test(m)?t('badLogin'):/not confirmed/i.test(m)?t('confirmFirst'):/fetch|network|import/i.test(m)?t('loadFail'):m.slice(0,160)};
-$('aIn').onclick=async()=>{const em=$('aEmail').value.trim(),pw=$('aPass').value;if(!em||!pw)return amsg(t('needCreds'));
- try{const c=await sb();const{error}=await c.auth.signInWithPassword({email:em,password:pw});if(error)throw error;$('aPass').value='';amsg('')}catch(e){amsg(authErr(e))}};
-$('aUp').onclick=async()=>{const em=$('aEmail').value.trim(),pw=$('aPass').value;if(!em||!pw)return amsg(t('needCreds'));if(pw.length<8)return amsg(t('passShort'));
- try{const c=await sb();const{data,error}=await c.auth.signUp({email:em,password:pw,options:{emailRedirectTo:SITE}});if(error)throw error;$('aPass').value='';amsg(data&&data.session?'':t('checkEmail'))}catch(e){amsg(authErr(e))}};
-$('aForgot').onclick=async()=>{const em=$('aEmail').value.trim();if(!em)return amsg(t('needEmail'));
- try{const c=await sb();const{error}=await c.auth.resetPasswordForEmail(em,{redirectTo:SITE});if(error)throw error;amsg(t('resetSent'))}catch(e){amsg(authErr(e))}};
+const authErr=e=>{const m=String(e&&e.message||e);return /invalid login/i.test(m)?t('badLogin'):/not confirmed/i.test(m)?t('confirmFirst'):/security purposes|after \d+ seconds/i.test(m)?t('wait'):/already registered|already exists/i.test(m)?t('exists'):/rate limit|too many/i.test(m)?t('tooMany'):/invalid.*email|email.*invalid/i.test(m)?t('badEmail'):/password should|weak/i.test(m)?t('passShort'):/fetch|network|import/i.test(m)?t('loadFail'):m.slice(0,160)};
+SY.mode='in';
+function setMode(m){SY.mode=m;$('fIn').hidden=m!=='in';$('fUp').hidden=m!=='up';$('fForgot').hidden=m!=='forgot';$('aDone').hidden=true;SY.msg='';acctUI();
+ const em=$('aEmail').value||$('uEmail').value||$('fEmail').value;['aEmail','uEmail','fEmail'].forEach(k=>{if(!$(k).value)$(k).value=em});
+ const f=$(m==='in'?'aEmail':m==='up'?'uEmail':'fEmail');setTimeout(()=>f.focus(),50)}
+$('acctOut').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function done(html){$('aDone').innerHTML=html;$('aDone').hidden=false;SY.msg='';acctUI()}
+async function busy(btn,fn){if(btn.disabled)return;const txt=btn.textContent;btn.disabled=true;btn.textContent=t('busyW');try{await fn()}finally{btn.disabled=false;btn.textContent=txt}}
+$('fIn').addEventListener('submit',e=>{e.preventDefault();busy($('aIn'),async()=>{const em=$('aEmail').value.trim(),pw=$('aPass').value;
+ if(!em||!pw)return amsg(t('needCreds'));if(!okEmail(em))return amsg(t('badEmail'));
+ try{const c=await sb();const{error}=await c.auth.signInWithPassword({email:em,password:pw});if(error)throw error;$('aPass').value='';toast(t('welcome'));amsg('')}catch(e){amsg(authErr(e))}})});
+$('fUp').addEventListener('submit',e=>{e.preventDefault();busy($('aUp'),async()=>{const em=$('uEmail').value.trim(),pw=$('uPass').value,pw2=$('uPass2').value;
+ if(!em||!pw||!pw2)return amsg(t('needCreds'));if(!okEmail(em))return amsg(t('badEmail'));if(pw.length<8)return amsg(t('passShort'));if(pw!==pw2)return amsg(t('passMismatch'));
+ try{const c=await sb();const{data,error}=await c.auth.signUp({email:em,password:pw,options:{emailRedirectTo:SITE}});if(error)throw error;
+  if(data&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return amsg(t('exists'));
+  $('uPass').value='';$('uPass2').value='';$('aEmail').value=em;$('fUp').hidden=true;
+  if(data&&data.session)done(t('createdIn'));else{done(t('created',esc(em)));$('fIn').hidden=false;SY.mode='in'}}catch(e){amsg(authErr(e))}})});
+$('fForgot').addEventListener('submit',e=>{e.preventDefault();busy($('aForgot'),async()=>{const em=$('fEmail').value.trim();if(!em)return amsg(t('needEmail'));if(!okEmail(em))return amsg(t('badEmail'));
+ try{const c=await sb();const{error}=await c.auth.resetPasswordForEmail(em,{redirectTo:SITE});if(error)throw error;done(t('sent',esc(em)));$('fForgot').hidden=true;$('fIn').hidden=false;SY.mode='in'}catch(e){amsg(authErr(e))}})});
 $('aNewOk').onclick=async()=>{const pw=$('aNew').value;if(pw.length<8)return amsg(t('passShort'));
  try{const c=await sb();const{error}=await c.auth.updateUser({password:pw});if(error)throw error;$('aNew').value='';SY.recovery=false;amsg(t('passChanged'));syncSoon(300)}catch(e){amsg(authErr(e))}};
 $('aSync').onclick=()=>syncNow();
