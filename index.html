@@ -68,7 +68,15 @@ input[type=search],input[type=password],input[type=text]{font:inherit;font-size:
 .gh .src{color:var(--mute);font-size:13px;flex-basis:100%;margin-top:-6px}
 .gh button{min-height:36px;font-size:14px;padding:0 12px}
 .gh form{display:flex;gap:8px;flex:1 1 100%}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.plan{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gc,var(--green));border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.plan .pk{margin:0;font-size:13px;color:var(--mute);font-weight:600}.plan .goal{margin:2px 0 12px;font-size:18px;font-weight:700;line-height:1.35}
+.next{background:light-dark(#fff6dc,#2a2410);color:light-dark(#3a2a05,#ffe9a8);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}.steps label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.steps input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--green)}.steps b{display:block}.steps small{color:var(--mute);font-size:14px;line-height:1.5}.steps .ok b{text-decoration:line-through;opacity:.6}
+.ask{margin:6px 0 10px;padding:0;list-style:none;display:grid;gap:6px}.ask button{width:100%;text-align:start;min-height:44px;font-size:15px}
+.pbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.pbar .note{flex:1 1 200px}
+.muted{color:var(--mute)}
 .tx{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:17px}
 .meta{color:var(--mute);font-size:13px;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
 .dot{display:inline-flex;align-items:center;gap:5px}.dot::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -134,7 +142,6 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
   <p id="revtx" dir="auto"></p>
   <div class="row"><button class="pri" id="revopen" data-i="revOpen"></button><button id="revnext" data-i="revNext"></button></div>
  </section>
- <div class="bar" id="stages"></div>
  <div class="tools">
   <input type="search" id="q" data-ip="search" data-ia="search">
   <div class="seg"><button id="vG" data-i="vG"></button><button id="vA" data-i="vA"></button><button id="vM" data-i="vM"></button></div>
@@ -166,7 +173,6 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 
 <div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true">
  <div class="row" style="justify-content:space-between"><span class="note" id="edGroup"></span><button id="edClose" data-i="done"></button></div>
- <h3 data-i="stage"></h3><div class="bar" id="edStages"></div>
  <textarea id="et" dir="auto"></textarea>
  <h3 data-i="relH"></h3><div id="edRel" class="rel note"></div>
  <p class="note" id="edDates"></p>
@@ -199,7 +205,7 @@ byMe:'اسم اخترته أنت',byAi:'عنوان من Claude',byKw:'عنوان
 empty0:'حوضك فاضي. اكتب أول فكرة فوق، حتى لو كانت نصف فكرة.',emptyF:'ما في أفكار تطابق هذا الفلتر.',
 sampleNote:'الأفكار الحالية أمثلة للتجربة.',clearSample:'امسح الأمثلة',
 aiSet:'الفهم الذكي والعناوين',thrL:'حساسية التجميع',thrLo:'يجمّع أكثر',thrHi:'الأقرب بس',
-keyH:'عناوين من Claude (اختياري، يحتاج نت)',keyP:'حط مفتاح API من console.anthropic.com. لما يكون فيه نت، نصوص أفكار كل مجموعة تنرسل لـ Claude عشان يكتب لها عنوان، وبعدها يضل العنوان محفوظ عندك. المفتاح يتحفظ على هذا الجهاز بس، وما يدخل في النسخة الاحتياطية.',
+keyH:'Claude: عناوين وخطط (اختياري، يحتاج نت)',keyP:'حط مفتاح API من console.anthropic.com. لما يكون فيه نت، نصوص أفكار كل مجموعة تنرسل لـ Claude عشان يكتب لها عنوان، ولما تكبر المجموعة يحوّلها لخطة خطوات تقدر تطبّقها. النتيجة تضل محفوظة عندك. المفتاح يتحفظ على هذا الجهاز بس، وما يدخل في النسخة الاحتياطية.',
 keyNone:'ما فيه مفتاح، فالعناوين من كلمات أفكارك.',keySet:'المفتاح محفوظ.',keyBad:'المفتاح غير صحيح أو انتهى. تأكد منه.',keyErr:'ما قدرت أوصل لـ Claude: ',keyOk:n=>`تمام، Claude سمّى ${n} مجموعة.`,keyNothing:'كل المجموعات لها عناوين.',offline:'ما في نت الحين، بيسمّيها لما يرجع النت.',retitle:'أعد تسمية المجموعات',
 bk:'نسخة احتياطية ونقل',bkNote:'أفكارك محفوظة على هذا الجهاز فقط. خذ نسخة كل فترة.',bCopy:'نسخ الكل',bDown:'تنزيل ملف',bFile:'استيراد ملف',bPaste:'أو الصق نسخة احتياطية هنا',bImport:'استيراد من النص',
 done:'تم',stage:'المرحلة',relH:'أفكار قريبة منها',relNone:'ما لقيت فكرة قريبة منها للحين.',unlink:'فك الارتباط',del:'حذف الفكرة',undo:'تراجع',
@@ -208,7 +214,7 @@ joined:n=>`انزرعت وانضافت لـ «${n}».`,newSeed:'انزرعت. ب
 stageNow:s=>`صارت: ${s}`,deleted:'انحذفت الفكرة',unlinked:'فكّيت الارتباط',copied:'انسخت كل الأفكار',selectCopy:'حدد النص في المربع وانسخه',noDl:'التنزيل غير متاح هنا، استخدم النسخ',imported:n=>`انضافت ${n} فكرة`,badImport:'النص ما هو نسخة احتياطية صحيحة',
 dated:(a,b)=>`انزرعت ${a} · آخر تعديل ${b}`,today:'اليوم',yest:'أمس',daysAgo:d=>`قبل ${d} يوم`,
 mapNone:'ازرع أفكار أول، وبتظهر هنا.',mapMsg:'كل دائرة فكرة ولونها مجموعتها، والخطوط تربط الأفكار القريبة في المعنى.',mapNoEdge:'لما تتقارب أفكارك في المعنى، بتظهر الخطوط هنا.',
-stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',
+stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',makePlan:'حوّلها لخطة',planBusy:'Claude يقرأ أفكار المجموعة ويجهّز الخطة…',planNeedKey:'الخطط تحتاج مفتاح Claude من الإعدادات تحت.',needKey:'حط مفتاح Claude هنا أول عشان أقدر أسوي الخطط والعناوين.',goal:'الهدف',nextStep:'ابدأ اليوم بـ:',doneOf:(a,b)=>`أنجزت ${a} من ${b}`,allDone:'أنجزت كل الخطوات، فكرتك صارت واقع.',planStale:'انضافت أفكار جديدة بعد الخطة.',updatePlan:'حدّث الخطة',notYet:'الصورة ما اكتملت للحين',askH:'أسئلة تساعدك تكمّل الفكرة. اضغط على سؤال وجاوبه كفكرة جديدة:',tryAgain:'حاول مرة ثانية',planErr:'ما قدرت أسوي الخطة: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']},
 en:{app:'Bothoor',sub:'Write whatever comes to mind. We’ll sort it out.',capPh:'Write your idea… in English or عربي',plant:'Plant it',hint0:'Saved on this device only',
 warn:'Storage is unavailable in this window, so your ideas won’t survive closing it. Copy a backup below.',
@@ -222,7 +228,7 @@ byMe:'Named by you',byAi:'Title by Claude',byKw:'Title from your words',titling:
 empty0:'Your bed is empty. Write your first idea above, even half of one.',emptyF:'No ideas match this filter.',
 sampleNote:'These are sample ideas.',clearSample:'Clear samples',
 aiSet:'Smart understanding & titles',thrL:'Grouping sensitivity',thrLo:'Group more',thrHi:'Closest only',
-keyH:'Titles by Claude (optional, needs internet)',keyP:'Paste an API key from console.anthropic.com. When you’re online, the text of each group’s ideas is sent to Claude to write a title, which is then kept on your device. The key stays on this device only and is not included in backups.',
+keyH:'Claude: titles & plans (optional, needs internet)',keyP:'Paste an API key from console.anthropic.com. When you’re online, the text of each group’s ideas is sent to Claude to write a title, and once a group grows, to turn it into a step-by-step plan you can act on. Results are kept on your device. The key stays on this device only and is not included in backups.',
 keyNone:'No key, so titles come from your own words.',keySet:'Key saved.',keyBad:'The key is wrong or expired. Check it.',keyErr:'Couldn’t reach Claude: ',keyOk:n=>`Done — Claude named ${n} groups.`,keyNothing:'Every group already has a title.',offline:'You’re offline; titles will come when you’re back online.',retitle:'Rename groups again',
 bk:'Backup & transfer',bkNote:'Your ideas live on this device only. Take a backup now and then.',bCopy:'Copy all',bDown:'Download file',bFile:'Import file',bPaste:'Or paste a backup here',bImport:'Import from text',
 done:'Done',stage:'Stage',relH:'Close to this idea',relNone:'Nothing close to it yet.',unlink:'Unlink',del:'Delete idea',undo:'Undo',
@@ -231,7 +237,7 @@ joined:n=>`Planted and added to “${n}”.`,newSeed:'Planted. It’ll join a gr
 stageNow:s=>`Now: ${s}`,deleted:'Idea deleted',unlinked:'Unlinked',copied:'Copied all ideas',selectCopy:'Select the text in the box and copy it',noDl:'Downloads aren’t available here; use Copy',imported:n=>`Added ${n} ideas`,badImport:'That text isn’t a valid backup',
 dated:(a,b)=>`Planted ${a} · edited ${b}`,today:'today',yest:'yesterday',daysAgo:d=>`${d} days ago`,
 mapNone:'Plant some ideas first and they’ll show here.',mapMsg:'Each dot is an idea, coloured by its group; lines join ideas close in meaning.',mapNoEdge:'When your ideas get close in meaning, lines will appear here.',
-stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',
+stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',makePlan:'Turn into a plan',planBusy:'Claude is reading this group and drafting a plan…',planNeedKey:'Plans need a Claude key in settings below.',needKey:'Add a Claude key here first so I can make plans and titles.',goal:'Goal',nextStep:'Start today with:',doneOf:(a,b)=>`${a} of ${b} done`,allDone:'Every step done — your idea is real now.',planStale:'New ideas joined after this plan.',updatePlan:'Update plan',notYet:'The picture isn’t complete yet',askH:'Questions to help you finish the idea. Tap one and answer it as a new idea:',tryAgain:'Try again',planErr:'Couldn’t make the plan: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']}};
 
 /* ---------- الحالة ---------- */
@@ -270,8 +276,8 @@ const blocked=(a,b)=>(a.no||[]).includes(b.id)||(b.no||[]).includes(a.id);
 const hs=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h};
 const unit=a=>{let n=0;for(const x of a)n+=x*x;n=Math.sqrt(n)||1;for(let j=0;j<a.length;j++)a[j]/=n;return a};
 const V=new Map();
-try{const o=JSON.parse(localStorage.getItem(VKEY)||'{}');for(const id in o){const[b,h]=o[id],bin=atob(b),a=new Float32Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=((bin.charCodeAt(k)<<24)>>24)/QS;V.set(id,{v:unit(a),h})}}catch(e){}
-let tV;function saveV(){clearTimeout(tV);tV=setTimeout(()=>{try{const live=new Set(S.ideas.map(i=>i.id)),o={};V.forEach((x,id)=>{if(!live.has(id))return;let s='';for(const f of x.v)s+=String.fromCharCode(Math.max(-127,Math.min(127,Math.round(f*QS)))&255);o[id]=[btoa(s),x.h]});localStorage.setItem(VKEY,JSON.stringify(o))}catch(e){}},400)}
+try{const o=JSON.parse(localStorage.getItem(VKEY)||'{}');for(const id in o){const[b,h,q]=o[id],sc=q||QS,bin=atob(b),a=new Float32Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=((bin.charCodeAt(k)<<24)>>24)/sc;V.set(id,{v:unit(a),h})}}catch(e){}
+let tV;function saveV(){clearTimeout(tV);tV=setTimeout(()=>{try{const live=new Set(S.ideas.map(i=>i.id)),o={};V.forEach((x,id)=>{if(!live.has(id))return;let m=0;for(const f of x.v)m=Math.max(m,Math.abs(f));const sc=127/(m||1);let s='';for(const f of x.v)s+=String.fromCharCode(Math.max(-127,Math.min(127,Math.round(f*sc)))&255);o[id]=[btoa(s),x.h,sc]});localStorage.setItem(VKEY,JSON.stringify(o))}catch(e){}},400)}
 function vec(i){if(i._v)return i._v;const x=V.get(i.id);return x&&x.h===hs(i.text)?x.v:null}
 const dot=(a,b)=>{let s=0;for(let k=0;k<a.length;k++)s+=a[k]*b[k];return s};
 const AI={step:'',ready:false,busy:false,ext:null,err:''};
@@ -329,7 +335,7 @@ function needTitle(g,force){const e=entry(g);if(e&&e.by==='me')return false;retu
 async function titleGroups(force){const k=apiKey();if(!k||TT.busy)return;
  if(!navigator.onLine){$('keyStat').textContent=t('offline');return}
  const todo=groups().filter(g=>g.m.length>1&&needTitle(g,force)).slice(0,15);
- if(!todo.length){if(force)$('keyStat').textContent=t('keyNothing');return}
+ if(!todo.length){if(force)$('keyStat').textContent=t('keyNothing');planSoon();return}
  TT.busy=true;render();
  try{const body=todo.map((g,n)=>`Group ${n+1}:\n`+g.m.slice(-12).map(i=>'- '+i.text.replace(/\s+/g,' ').slice(0,220)).join('\n')).join('\n\n');
   const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
@@ -339,8 +345,42 @@ async function titleGroups(force){const k=apiKey();if(!k||TT.busy)return;
   let n=0;todo.forEach((g,x)=>{const ti=String(arr[x]||'').replace(/["“”«»]/g,'').trim().slice(0,48);if(!ti)return;g.m.forEach(i=>{if(S.gn[i.id]&&S.gn[i.id].by!=='me')delete S.gn[i.id]});S.gn[g.a]={n:ti,by:'ai',sig:g.sig};n++});
   $('keyStat').textContent=t('keyOk',n);save()
  }catch(e){$('keyStat').textContent=e&&e.st===401?t('keyBad'):t('keyErr')+(e&&e.st?e.st+' ':'')+String(e&&(e.m||e.message)||'').slice(0,120)}
- TT.busy=false;render()}
+ TT.busy=false;render();planSoon()}
 addEventListener('online',()=>titleSoon(500));
+
+
+/* ---------- الخطط من Claude ---------- */
+const PLAN_MODEL='claude-sonnet-5-5';
+S.plans=S.plans||{};
+const P={busy:null,err:{},auto:0,timer:0};
+function planOf(g){if(S.plans[g.a])return S.plans[g.a];for(const i of g.m)if(S.plans[i.id])return S.plans[i.id];return null}
+async function callClaude(model,system,user,max){const k=apiKey();
+ const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:max,system,messages:[{role:'user',content:user}]})});
+ if(!r.ok){let m='';try{const d=await r.json();m=d.error&&d.error.message||''}catch(e){}throw{st:r.status,m}}
+ const d=await r.json(),txt=(d.content||[]).map(c=>c.text||'').join('');return JSON.parse((txt.match(/\{[\s\S]*\}/)||['{}'])[0])}
+const PLAN_SYS='You help a person turn a cluster of their own loose ideas into something they can actually achieve. The notes were written over time, in Gulf Arabic dialect, Arabic or English. First decide whether, together, they express a goal clear enough to plan. Reply with JSON only: {"ready":true|false,"goal":"the goal in one short sentence, in the person\'s own framing","next":"the very first small action they can do today","steps":[{"t":"short action title","d":"one or two sentences on how to do it"}],"ask":["question","..."]}. If ready is true: 4 to 7 concrete, ordered, realistic steps, with rough timing where useful, building on what the notes already say; ask may hold up to 2 optional questions. If ready is false: give your best guess at the goal, steps can be empty, and ask holds 2 or 3 short questions whose answers would make the goal plannable. Write everything in the language most of the notes use (for Arabic: clear, simple, Gulf-friendly). Do not invent facts about the person. Where a money, health or legal decision depends on their specifics, include a step to check with a qualified professional.';
+async function makePlan(a,auto){const g=groups().find(x=>x.a===a||x.m.some(i=>i.id===a));if(!g)return;
+ if(!apiKey()){$('aiSet').open=true;$('keyStat').textContent=t('needKey');$('key').scrollIntoView({block:'center'});return}
+ if(P.busy)return;P.busy=g.a;delete P.err[g.a];render();
+ try{const now=Date.now(),body=`Group title: ${gname(g)}\nNotes (oldest first):\n`+g.m.slice(-20).map(i=>`- (${Math.max(0,Math.round((now-i.created)/DAY))} days ago) ${i.text.replace(/\s+/g,' ').slice(0,500)}`).join('\n');
+  const j=await callClaude(PLAN_MODEL,PLAN_SYS,body,1600),old=planOf(g),was=new Set(old&&old.steps?old.steps.filter(x=>x.done).map(x=>x.t):[]);
+  const str=(x,n)=>String(x||'').trim().slice(0,n);
+  const p={sig:g.sig,at:now,ready:!!j.ready,goal:str(j.goal,200),next:str(j.next,240),steps:(Array.isArray(j.steps)?j.steps:[]).slice(0,8).map(x=>({t:str(x&&x.t,90),d:str(x&&x.d,300),done:was.has(str(x&&x.t,90))})).filter(x=>x.t),ask:(Array.isArray(j.ask)?j.ask:[]).slice(0,3).map(x=>str(x,160)).filter(Boolean)};
+  g.m.forEach(i=>delete S.plans[i.id]);S.plans[g.a]=p;save()
+ }catch(e){P.err[g.a]=e&&e.st===401?t('keyBad'):t('planErr')+(e&&e.st?e.st+' ':'')+String(e&&(e.m||e.message)||'').slice(0,120)}
+ P.busy=null;render();if(auto)planSoon(4000)}
+function planSoon(ms=3000){clearTimeout(P.timer);P.timer=setTimeout(()=>{if(!apiKey()||!navigator.onLine||P.busy||TT.busy||P.auto>=4)return;
+ const g=groups().filter(g=>g.m.length>=3).sort((a,b)=>b.last-a.last).find(g=>{const p=planOf(g);return !P.err[g.a]&&(!p||(!p.ready&&p.sig!==g.sig))});
+ if(g){P.auto++;makePlan(g.a,true)}},ms)}
+function planHTML(g){const p=planOf(g);
+ if(P.busy===g.a)return`<div class="plan muted">${t('planBusy')}</div>`;
+ const err=P.err[g.a]?`<p class="note" style="color:#c0392b">${esc(P.err[g.a])}</p>`:'';
+ if(!p)return`<div class="pbar"><button class="pri" data-plan="${g.a}">${t('makePlan')}</button>${!apiKey()?`<span class="note">${t('planNeedKey')} <button class="lk" data-keyset="1">${t('save')}</button></span>`:''}</div>${err}`;
+ const stale=p.sig!==g.sig?`<span class="note">${t('planStale')}</span>`:'';
+ const ask=p.ask&&p.ask.length?`<p class="note">${t('askH')}</p><ul class="ask">${p.ask.map(q=>`<li><button data-ask="${esc(q)}" dir="auto">${esc(q)}</button></li>`).join('')}</ul>`:'';
+ if(!p.ready)return`<div class="plan"><p class="pk">${t('notYet')}</p><p class="goal" dir="auto">${esc(p.goal)}</p>${ask}<div class="row">${stale}<button data-plan="${g.a}">${t('updatePlan')}</button></div>${err}</div>`;
+ const n=p.steps.filter(x=>x.done).length;
+ return`<div class="plan"><p class="pk">${t('goal')}</p><p class="goal" dir="auto">${esc(p.goal)}</p>${p.next&&n<p.steps.length?`<div class="next" dir="auto"><b>${t('nextStep')}</b> ${esc(p.next)}</div>`:''}<ol class="steps">${p.steps.map((x,k)=>`<li class="${x.done?'ok':''}"><label><input type="checkbox" data-step="${g.a}:${k}" ${x.done?'checked':''}><span dir="auto"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></label></li>`).join('')}</ol>${ask}<div class="row"><span class="note" style="flex:1">${n===p.steps.length&&n?t('allDone'):t('doneOf',n,p.steps.length)}</span>${stale}<button data-plan="${g.a}">${t('updatePlan')}</button></div>${err}</div>`}
 
 /* ---------- الرسم ---------- */
 function ago(ts){const d=Math.floor((Date.now()-ts)/DAY);if(d<1)return t('today');if(d<2)return t('yest');if(d<30)return t('daysAgo',d);return new Date(ts).toLocaleDateString(t('locale'),{day:'numeric',month:'long',year:'numeric'})}
@@ -348,23 +388,21 @@ function applyLang(){const ar=S.lang==='ar';document.documentElement.lang=S.lang
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
  $('langBtn').textContent=t('langBtn');if(!$('caphint').dataset.k)$('caphint').textContent=t('hint0');keyUI();aiUI()}
 function keyUI(){$('keyStat').textContent=apiKey()?t('keySet'):t('keyNone');$('key').value='';$('keyDel').hidden=!apiKey()}
-const okF=i=>{const q=F.q.trim();return(F.stage<0||i.stage===F.stage)&&(!q||i.text.toLowerCase().includes(q.toLowerCase())||(F.qv&&vec(i)&&dot(F.qv,vec(i))>=S.thr-.1))};
+const okF=i=>{const q=F.q.trim();return(!q||i.text.toLowerCase().includes(q.toLowerCase())||(F.qv&&vec(i)&&dot(F.qv,vec(i))>=S.thr-.1))};
 const score=i=>{const q=F.q.trim();return !q?0:(i.text.toLowerCase().includes(q.toLowerCase())?2:0)+(F.qv&&vec(i)?dot(F.qv,vec(i)):0)};
-function card(i){const g=groupOf(i),gc=g&&g.m.length>1?g.col:'';return`<article class="card" data-id="${i.id}"><button class="st" data-cy="${i.id}" title="${esc(t('stageTip',t('stages')[i.stage]))}" aria-label="${esc(t('stageTip',t('stages')[i.stage]))}">${ico(i.stage)}</button><div><div class="tx" dir="auto">${esc(i.text)}</div><div class="meta">${F.view!=='groups'&&gc?`<span class="dot" style="--c:${gc}" dir="auto">${esc(gname(g))}</span>`:''}<span>${t('stages')[i.stage]}</span><span>${ago(i.created)}</span></div></div></article>`}
-function renderChips(){const c=[0,1,2,3].map(n=>S.ideas.filter(i=>i.stage===n).length);
- $('stages').innerHTML=`<button class="chip" data-st="-1" aria-pressed="${F.stage<0}">${t('all')} <b>${S.ideas.length}</b></button>`+t('stages').map((s,n)=>`<button class="chip" data-st="${n}" aria-pressed="${F.stage===n}">${ico(n)}${s} <b>${c[n]}</b></button>`).join('')}
+function card(i){const g=groupOf(i),gc=g&&g.m.length>1?g.col:'';return`<article class="card" data-id="${i.id}"><div class="tx" dir="auto">${esc(i.text)}</div><div class="meta">${F.view!=='groups'&&gc?`<span class="dot" style="--c:${gc}" dir="auto">${esc(gname(g))}</span>`:''}<span>${ago(i.created)}</span></div></article>`}
 function renderGroups(){const gs=groups(),q=F.q.trim();
  const vis=gs.map(g=>({g,m:g.m.filter(okF).sort((a,b)=>q?score(b)-score(a):b.updated-a.updated)})).filter(x=>x.m.length);
  const multi=vis.filter(x=>x.g.m.length>1),single=vis.filter(x=>x.g.m.length===1).flatMap(x=>x.m).sort((a,b)=>b.updated-a.updated);
  if(!vis.length){$('groups').innerHTML=`<div class="empty">${S.ideas.length?t('emptyF'):t('empty0')}</div>`;return}
- $('groups').innerHTML=multi.map(({g,m})=>`<section class="grp" style="--gc:${g.col}"><div class="gh">${F.ren===g.a?`<form data-rf="${g.a}"><input type="text" id="renIn" dir="auto" value="${esc(gname(g))}" aria-label="${esc(t('rename'))}"><button class="pri" type="submit">${t('save')}</button></form>`:`<h2 dir="auto">${esc(gname(g))}</h2><span class="n">${t('ideas',g.m.length)}</span><button data-ren="${g.a}">${t('rename')}</button><span class="src">${gsrc(g)}</span>`}</div>${m.map(card).join('')}</section>`).join('')
+ $('groups').innerHTML=multi.map(({g,m})=>`<section class="grp" style="--gc:${g.col}"><div class="gh">${F.ren===g.a?`<form data-rf="${g.a}"><input type="text" id="renIn" dir="auto" value="${esc(gname(g))}" aria-label="${esc(t('rename'))}"><button class="pri" type="submit">${t('save')}</button></form>`:`<h2 dir="auto">${esc(gname(g))}</h2><span class="n">${t('ideas',g.m.length)}</span><button data-ren="${g.a}">${t('rename')}</button><span class="src">${gsrc(g)}</span>`}</div>${planHTML(g)}${m.map(card).join('')}</section>`).join('')
   +(single.length?`<section class="grp" style="--gc:var(--line)"><p class="sh">${t('singles')}</p>${single.map(card).join('')}</section>`:'');
  if(F.ren){const r=$('renIn');if(r){r.focus();r.select()}}}
 function renderList(){const q=F.q.trim(),v=S.ideas.filter(okF).sort((a,b)=>q?score(b)-score(a):b.updated-a.updated);
  $('list').innerHTML=v.length?v.map(card).join(''):`<div class="empty">${S.ideas.length?t('emptyF'):t('empty0')}</div>`}
-function reviveIdea(){const old=S.ideas.filter(i=>i.stage<3&&Date.now()-i.created>3*DAY).sort((a,b)=>(a.seen||a.created)-(b.seen||b.created));if(!old.length)return null;const d=Math.floor(Date.now()/DAY);return old[(d+(S.skip||0))%Math.min(old.length,5)]}
+function reviveIdea(){const old=S.ideas.filter(i=>Date.now()-i.created>3*DAY).sort((a,b)=>(a.seen||a.created)-(b.seen||b.created));if(!old.length)return null;const d=Math.floor(Date.now()/DAY);return old[(d+(S.skip||0))%Math.min(old.length,5)]}
 function renderRevive(){const r=reviveIdea();$('rev').hidden=!r;if(r){$('revtx').textContent=r.text;$('rev').dataset.id=r.id}}
-function render(){renderChips();renderRevive();$('samplenote').hidden=!S.ideas.some(i=>i.sample);
+function render(){renderRevive();$('samplenote').hidden=!S.ideas.some(i=>i.sample);
  ['groups','list','mapv'].forEach(k=>$(k).hidden=!((k==='groups'&&F.view==='groups')||(k==='list'&&F.view==='list')||(k==='mapv'&&F.view==='map')));
  [['vG','groups'],['vA','list'],['vM','map']].forEach(([b,v])=>$(b).setAttribute('aria-pressed',F.view===v));
  if(F.view==='groups')renderGroups();else if(F.view==='list')renderList();else drawMap();aiUI()}
@@ -389,14 +427,17 @@ $('plant').onclick=plant;
 cap.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();plant()}});
 
 /* ---------- التنقل ---------- */
-$('stages').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;F.stage=+b.dataset.st;render()};
 let tq,qseq=0;$('q').oninput=e=>{F.q=e.target.value;F.qv=null;render();clearTimeout(tq);const q=F.q.trim(),my=++qseq;if(AI.ready&&q.length>=3)tq=setTimeout(async()=>{const v=await emb(q);if(my===qseq){F.qv=v;render()}},450)};
 $('vG').onclick=()=>{F.view='groups';render()};$('vA').onclick=()=>{F.view='list';render()};$('vM').onclick=()=>{F.view='map';render()};
 $('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';delete $('caphint').dataset.k;save();applyLang();render()};
-function listClick(e){const cy=e.target.closest('[data-cy]');if(cy){const i=S.ideas.find(x=>x.id===cy.dataset.cy);i.stage=(i.stage+1)%4;i.updated=Date.now();save();render();toast(t('stageNow',t('stages')[i.stage]));return}
+function listClick(e){const pb=e.target.closest('[data-plan]');if(pb){makePlan(pb.dataset.plan);return}
+ const ak=e.target.closest('[data-ask]');if(ak){cap.value=ak.dataset.ask+'\n';cap.dispatchEvent(new Event('input'));scrollTo({top:0,behavior:'smooth'});cap.focus();cap.setSelectionRange(cap.value.length,cap.value.length);return}
+ const ks=e.target.closest('[data-keyset]');if(ks){$('aiSet').open=true;$('keyStat').textContent=t('needKey');$('key').scrollIntoView({block:'center'});$('key').focus();return}
+ if(e.target.closest('.plan'))return;
  const rn=e.target.closest('[data-ren]');if(rn){F.ren=rn.dataset.ren;render();return}
  const c=e.target.closest('.card');if(c)open(c.dataset.id)}
 $('groups').onclick=listClick;$('list').onclick=listClick;
+$('groups').addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;const[a,k]=c.dataset.step.split(':'),g=groups().find(x=>x.a===a),p=g&&planOf(g);if(!p||!p.steps[+k])return;p.steps[+k].done=c.checked;save();render()});
 $('groups').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('[data-rf]');if(!f)return;const g=groups().find(x=>x.a===f.dataset.rf),v=$('renIn').value.trim();
  if(g){g.m.forEach(i=>delete S.gn[i.id]);if(v)S.gn[g.a]={n:v.slice(0,48),by:'me',sig:g.sig}}F.ren=null;save();render()});
 $('groups').addEventListener('keydown',e=>{if(e.key==='Escape'&&F.ren){F.ren=null;render()}});
@@ -406,17 +447,15 @@ $('clearSample').onclick=()=>{S.ideas=S.ideas.filter(i=>!i.sample);save();render
 
 /* ---------- المحرر ---------- */
 let cur=null;
-function edStages(){$('edStages').innerHTML=t('stages').map((s,n)=>`<button class="chip" data-es="${n}" aria-pressed="${cur.stage===n}">${ico(n)}${s}</button>`).join('')}
 function edSide(){const g=groupOf(cur);$('edGroup').textContent=g&&g.m.length>1?t('inGroup',gname(g)):t('alone');
  const r=related(cur,6);$('edRel').innerHTML=r.length?r.map(([o])=>`<span><button class="go" data-open="${o.id}" dir="auto">${esc(snip(o,40))}</button><button class="x" data-no="${o.id}" aria-label="${esc(t('unlink'))}">×</button></span>`).join(''):t('relNone');
  $('edDates').textContent=t('dated',ago(cur.created),ago(cur.updated))}
-function open(id){cur=S.ideas.find(i=>i.id===id);if(!cur)return;cur._t0=cur.text;cur.seen=Date.now();save();$('et').value=cur.text;edStages();edSide();$('ov').classList.add('on');setTimeout(()=>$('et').focus(),50)}
+function open(id){cur=S.ideas.find(i=>i.id===id);if(!cur)return;cur._t0=cur.text;cur.seen=Date.now();save();$('et').value=cur.text;edSide();$('ov').classList.add('on');setTimeout(()=>$('et').focus(),50)}
 function close(){if(!cur)return;const c=cur,changed=c._t0!==c.text;delete c._t0;cur=null;$('ov').classList.remove('on');
  if(!c.text.trim()){S.ideas=S.ideas.filter(i=>i!==c);save()}else if(changed&&AI.ready)embedIdea(c).then(()=>{saveV();save();render();titleSoon()});
  render()}
 $('et').oninput=e=>{cur.text=e.target.value;cur.updated=Date.now();delete cur.sample;save()};
 $('et').onblur=()=>cur&&edSide();
-$('edStages').onclick=e=>{const b=e.target.closest('[data-es]');if(!b)return;cur.stage=+b.dataset.es;cur.updated=Date.now();save();edStages()};
 $('edRel').onclick=e=>{const x=e.target.closest('[data-no]');if(x){(cur.no=cur.no||[]).push(x.dataset.no);save();edSide();toast(t('unlinked'));return}const g=e.target.closest('[data-open]');if(g){const id=g.dataset.open;close();open(id)}};
 $('edClose').onclick=close;
 $('ov').onclick=e=>{if(e.target===$('ov'))close()};
@@ -455,12 +494,13 @@ $('keyDel').onclick=()=>{try{localStorage.removeItem(AKEY)}catch(e){}keyUI()};
 $('retitle').onclick=()=>{if(!apiKey()){$('keyStat').textContent=t('keyNone');return}titleGroups(true)};
 
 /* ---------- النسخ الاحتياطي ---------- */
-const dump=()=>JSON.stringify({app:'bothoor',v:3,at:new Date().toISOString(),ideas:S.ideas.map(({_v,_t0,at,topic,...r})=>r),names:S.gn});
+const dump=()=>JSON.stringify({app:'bothoor',v:3,at:new Date().toISOString(),ideas:S.ideas.map(({_v,_t0,at,topic,stage,...r})=>r),names:S.gn,plans:S.plans});
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());toast(t('copied'))}catch(e){$('bPaste').value=dump();$('bPaste').select();toast(t('selectCopy'))}};
 $('bDown').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download='bothoor-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){toast(t('noDl'))}};
 function merge(txt){try{const d=JSON.parse(txt),arr=Array.isArray(d)?d:d.ideas;if(!Array.isArray(arr))throw 0;const have=new Set(S.ideas.map(i=>i.id));let n=0;
  arr.forEach(i=>{if(i&&typeof i.text==='string'&&!have.has(String(i.id))){S.ideas.push({id:String(i.id||uid()),text:i.text,stage:Math.min(3,Math.max(0,+i.stage||0)),created:+i.created||Date.now(),updated:+i.updated||Date.now()});n++}});
  const nm=d&&d.names;if(nm&&typeof nm==='object')for(const id in nm){const e=nm[id];if(!S.gn[id]&&e&&typeof e.n==='string')S.gn[id]={n:e.n.slice(0,48),by:e.by==='me'?'me':'ai',sig:+e.sig||0}}
+ const pl=d&&d.plans;if(pl&&typeof pl==='object')for(const id in pl){const x=pl[id];if(!S.plans[id]&&x&&typeof x.goal==='string')S.plans[id]={sig:+x.sig||0,at:+x.at||0,ready:!!x.ready,goal:String(x.goal).slice(0,200),next:String(x.next||'').slice(0,240),steps:(Array.isArray(x.steps)?x.steps:[]).slice(0,8).map(s=>({t:String(s&&s.t||'').slice(0,90),d:String(s&&s.d||'').slice(0,300),done:!!(s&&s.done)})),ask:(Array.isArray(x.ask)?x.ask:[]).slice(0,3).map(q=>String(q).slice(0,160))}}
  save();render();toast(t('imported',n));if(AI.ready)backfill().then(()=>{render();titleSoon()})}catch(e){toast(t('badImport'))}}
 $('bImport').onclick=()=>merge($('bPaste').value);
 $('bFileBtn').onclick=()=>$('bFile').click();
