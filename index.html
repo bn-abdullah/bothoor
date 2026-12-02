@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f6b43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بذور">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>بذور</title>
+<style>
+/* VOICE: هادئ وشخصي، دفتر أفكار يُكتب بسرعة
+   IDEA: حوض بذور — كل فكرة بذرة تنمو حتى تُقطف
+   PICTURE: صندوق الالتقاط نفسه على أرض خضراء ممتدة، ثم مراحل النمو
+   COLOUR and TYPE: أخضر عميق، أبيض، ذهبي شمسي للفكرة العائدة؛ خط النظام العربي
+   LAYOUT: عمود واحد هادئ، أشرطة الأرض بعرض الشاشة */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f1,#0d1511);--card:light-dark(#fff,#15211a);--ink:light-dark(#13201a,#e8efe9);
+--mute:light-dark(#5a695f,#98ad9f);--line:light-dark(#dde4da,#26382c);--green:light-dark(#1f6b43,#62c48d);
+--soil:light-dark(#1f6b43,#123522);--sun:#f2b62a;--s0:#a57b48;--s1:#86c25e;--s2:#1f8a50;--s3:#e9a91c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+header.band{background:var(--soil);color:#fff;padding-top:max(env(safe-area-inset-top),20px);padding-bottom:56px}
+h1{font-size:34px;line-height:1.05;margin:0 0 4px;font-weight:800}
+.sub{margin:0 0 18px;color:#cfe6d6;font-size:15px}
+.cap{background:var(--card);color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 14px 34px #0004}
+textarea{width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:17px;resize:none;outline:none;line-height:1.65}
+#cap{min-height:118px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:13px;flex:1}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.pri{background:var(--green);color:#fff;border:0;font-weight:700;padding:0 22px}
+:root[data-theme=dark] .pri{color:#062312}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pri{color:#062312}}
+main{margin-top:-34px}
+.revive{background:linear-gradient(135deg,#fff6dc,#ffe9a8);color:#3a2a05;border-radius:18px;padding:16px 18px;margin-bottom:18px;border:1px solid #f2d27a}
+.revive h2{font-size:14px;margin:0 0 6px;font-weight:700;color:#7a5a08}
+.revive p{margin:0 0 12px;font-size:17px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.revive button{background:#fffaf0;border-color:#e8c868;color:#3a2a05}
+.revive .pri{background:#3a2a05;color:#ffe9a8}
+.bar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;border-radius:999px;padding:0 14px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:600;opacity:.7}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;cursor:pointer}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tx::first-line{font-weight:700}
+.meta{color:var(--mute);font-size:13px;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.st{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.st svg,.chip svg{width:22px;height:22px}.chip svg{width:18px;height:18px}
+.lk,.tg{min-height:0;border:0;padding:0 2px;background:none;font:inherit;border-radius:4px}
+.lk{color:var(--green);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.tg{color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:36px 12px}
+.fig{position:relative;min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .msg{position:absolute;inset:auto 16px 14px;color:var(--mute);font-size:14px;text-align:center}
+details{margin:26px 0 10px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.bk textarea{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:90px;background:var(--card);margin:10px 0;font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.ov{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px max(5vw,16px) max(env(safe-area-inset-bottom),18px)}
+.sheet h3{font-size:14px;color:var(--mute);margin:16px 0 8px;font-weight:600}
+#et{min-height:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
+.danger{color:#c0392b}
+.toast{position:fixed;bottom:max(env(safe-area-inset-bottom),16px);inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:10}
+.toast.on{display:flex}.toast button{background:transparent;color:inherit;border-color:#fff4}
+.warn{background:#fdecea;color:#7a1c12;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px;display:none}
+.grow{animation:g .5s ease-out}@keyframes g{from{transform:scale(.96);opacity:0}}
+@media(prefers-reduced-motion:reduce){.grow{animation:none}}
+@media(max-width:600px){h1{font-size:30px}.tools{grid-template-columns:minmax(0,1fr)}.seg{justify-self:start}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s0" viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="5" ry="6.5" fill="#a57b48"/><path d="M10 11.5q2-2 4 0" stroke="#d8b585" stroke-width="1.4" fill="none"/><rect x="3" y="20" width="18" height="2" rx="1" fill="#a57b48" opacity=".35"/></symbol>
+ <symbol id="s1" viewBox="0 0 24 24"><path d="M12 21V11" stroke="#5e9d3a" stroke-width="2" stroke-linecap="round"/><path d="M12 13C7 13 5 9 6 6c4 0 6 3 6 7z" fill="#86c25e"/><rect x="3" y="20" width="18" height="2" rx="1" fill="#a57b48" opacity=".35"/></symbol>
+ <symbol id="s2" viewBox="0 0 24 24"><path d="M12 21V6" stroke="#1f6b43" stroke-width="2" stroke-linecap="round"/><path d="M12 12C7 12 4 8 5 5c5 0 7 3 7 7z" fill="#1f8a50"/><path d="M12 15c5 0 8-4 7-7-5 0-7 3-7 7z" fill="#2fa865"/><rect x="3" y="20" width="18" height="2" rx="1" fill="#a57b48" opacity=".35"/></symbol>
+ <symbol id="s3" viewBox="0 0 24 24"><path d="M12 21v-8" stroke="#1f6b43" stroke-width="2" stroke-linecap="round"/><g fill="#f2b62a"><circle cx="12" cy="5" r="3"/><circle cx="16.5" cy="9" r="3"/><circle cx="7.5" cy="9" r="3"/><circle cx="12" cy="12" r="3"/></g><circle cx="12" cy="8.6" r="2.4" fill="#a8640a"/><rect x="3" y="20" width="18" height="2" rx="1" fill="#a57b48" opacity=".35"/></symbol>
+</svg>
+
+<header class="band"><div class="wrap">
+ <h1>بذور</h1>
+ <p class="sub">اكتب أي شي يطري على بالك. الترتيب يجي بعدين.</p>
+ <div class="cap">
+  <textarea id="cap" placeholder="فكرة، سؤال، خاطرة…&#10;السطر الأول يصير عنوانها. استخدم #وسم واربط بـ [[اسم فكرة]]"></textarea>
+  <div class="row"><span class="hint" id="caphint">تُحفظ على جهازك فقط</span><button class="pri" id="plant">ازرعها</button></div>
+ </div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+ <div class="warn" id="warn">التخزين غير متاح في هذه النافذة، فأفكارك لن تبقى بعد الإغلاق. انسخها احتياطياً من الأسفل.</div>
+ <section class="revive" id="rev" hidden>
+  <h2>فكرة قديمة تستاهل نظرة ثانية</h2>
+  <p id="revtx"></p>
+  <div class="row"><button class="pri" id="revopen">افتحها وطوّرها</button><button id="revnext">غيرها</button></div>
+ </section>
+ <div class="bar" id="stages"></div>
+ <div class="tools">
+  <input type="search" id="q" placeholder="ابحث في أفكارك" aria-label="بحث">
+  <div class="seg"><button id="vList" aria-pressed="true">قائمة</button><button id="vMap" aria-pressed="false">خريطة</button></div>
+ </div>
+ <div class="bar" id="tags"></div>
+ <section id="list"></section>
+ <section id="mapv" hidden><div class="fig" id="fig"><svg id="map"></svg><div class="msg" id="mapmsg"></div></div></section>
+ <p class="note" id="samplenote" hidden>الأفكار الحالية أمثلة للتجربة. <button class="lk" id="clearSample">امسح الأمثلة</button></p>
+
+ <details class="bk"><summary>نسخة احتياطية ونقل</summary>
+  <p class="note">أفكارك محفوظة على هذا الجهاز فقط. خذ نسخة كل فترة.</p>
+  <div class="row"><button id="bCopy">نسخ الكل</button><button id="bDown">تنزيل ملف</button><label><button id="bFileBtn" type="button">استيراد ملف</button><input type="file" id="bFile" accept=".json,application/json" hidden></label></div>
+  <textarea id="bPaste" placeholder="أو الصق نسخة احتياطية هنا"></textarea>
+  <button id="bImport">استيراد من النص</button>
+ </details>
+</div></main>
+
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-label="تحرير الفكرة">
+ <div class="row" style="justify-content:space-between"><strong id="edTitle"></strong><button id="edClose">تم</button></div>
+ <h3>المرحلة</h3><div class="bar" id="edStages"></div>
+ <textarea id="et"></textarea>
+ <div class="row" style="margin-top:8px"><select id="edLink" aria-label="اربط بفكرة"><option value="">+ اربط بفكرة…</option></select></div>
+ <h3>أفكار تشير لهذه</h3><div id="edBack" class="note"></div>
+ <p class="note" id="edDates"></p>
+ <div class="row"><button class="danger" id="edDel">حذف الفكرة</button></div>
+</div></div>
+<div class="toast" id="toast"><span id="toastTx"></span><button id="toastBtn">تراجع</button></div>
+
+<script>
+{
+const KEY='bothoor.v1',DAY=864e5,ST=['بذرة','تنمو','ناضجة','نُفّذت'];
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const ico=n=>`<svg aria-hidden="true"><use href="#s${n}"/></svg>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let canStore=true;
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){canStore=false;return null}}
+function sample(){const n=Date.now();return[
+ {id:uid(),text:'تطبيق صغير لمتابعة تصاريح العمل في الموقع\nبدل الورق: كل تصريح بصورة وتاريخ انتهاء، ويرتبط مع [[فحص المعدات الأسبوعي]] #شغل',stage:1,created:n-10*DAY,updated:n-2*DAY,sample:1},
+ {id:uid(),text:'فحص المعدات الأسبوعي\nقائمة ثابتة أمرّ عليها كل خميس، وأصوّر أي ملاحظة. #شغل #روتين',stage:2,created:n-6*DAY,updated:n-6*DAY,sample:1},
+ {id:uid(),text:'أتعلم بايثون ٢٠ دقيقة يومياً\nأول هدف: أتمتة جزء من [[تطبيق صغير لمتابعة تصاريح العمل في الموقع]] #تعلم',stage:0,created:n-4*DAY,updated:n-4*DAY,sample:1}]}
+let S=load()||{ideas:sample(),skip:0,draft:''};
+let t0;function save(){clearTimeout(t0);t0=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false;$('warn').style.display='block'}},250)}
+const F={q:'',stage:-1,tag:'',view:'list'};
+const title=i=>(i.text.split('\n')[0]||'').replace(/\[\[|\]\]/g,'').trim()||'بدون عنوان';
+const tagsOf=t=>[...new Set([...t.matchAll(/#([\p{L}\p{N}_]+)/gu)].map(m=>m[1]))];
+const linksOf=t=>[...t.matchAll(/\[\[([^\]\n]+)\]\]/g)].map(m=>m[1].trim());
+const byTitle=n=>S.ideas.find(i=>title(i)===n);
+const backOf=i=>{const t=title(i);return S.ideas.filter(o=>o!==i&&linksOf(o.text).includes(t))};
+function ago(ts){const d=Math.floor((Date.now()-ts)/DAY);if(d<1)return'اليوم';if(d<2)return'أمس';if(d<30)return`قبل ${d} يوم`;return new Date(ts).toLocaleDateString('ar-OM',{day:'numeric',month:'long',year:'numeric'})}
+function rich(t){return esc(t).replace(/#([\p{L}\p{N}_]+)/gu,(m,g)=>`<button class="tg" data-tag="${g}">#${g}</button>`).replace(/\[\[([^\]\n]+)\]\]/g,(m,g)=>`<button class="lk" data-go="${g.trim()}">${g}</button>`)}
+
+function renderChips(){
+ const c=[0,1,2,3].map(n=>S.ideas.filter(i=>i.stage===n).length);
+ $('stages').innerHTML=`<button class="chip" data-st="-1" aria-pressed="${F.stage<0}">الكل <b>${S.ideas.length}</b></button>`+ST.map((s,n)=>`<button class="chip" data-st="${n}" aria-pressed="${F.stage===n}">${ico(n)}${s} <b>${c[n]}</b></button>`).join('');
+ const all={};S.ideas.forEach(i=>tagsOf(i.text).forEach(t=>all[t]=(all[t]||0)+1));
+ const ks=Object.keys(all).sort((a,b)=>all[b]-all[a]);
+ $('tags').innerHTML=ks.map(t=>`<button class="chip" data-tag="${esc(t)}" aria-pressed="${F.tag===t}">#${esc(t)} <b>${all[t]}</b></button>`).join('');
+ $('tags').hidden=!ks.length;
+}
+function visible(){const q=F.q.trim();return S.ideas.filter(i=>(F.stage<0||i.stage===F.stage)&&(!F.tag||tagsOf(i.text).includes(F.tag))&&(!q||i.text.includes(q))).sort((a,b)=>b.updated-a.updated)}
+function renderList(){
+ const v=visible();
+ $('list').innerHTML=v.length?v.map(i=>{const b=backOf(i).length;return`<article class="card" data-id="${i.id}"><button class="st" data-cy="${i.id}" title="المرحلة: ${ST[i.stage]} — اضغط للتقدّم" aria-label="المرحلة ${ST[i.stage]}">${ico(i.stage)}</button><div><div class="tx">${rich(i.text)}</div><div class="meta"><span>${ST[i.stage]}</span><span>${ago(i.created)}</span>${b?`<span>${b} فكرة تشير لها</span>`:''}</div></div></article>`}).join('')
+ :`<div class="empty">${S.ideas.length?'ما في أفكار تطابق هذا الفلتر.':'حوضك فاضي. اكتب أول فكرة فوق، حتى لو كانت نصف فكرة.'}</div>`;
+ $('samplenote').hidden=!S.ideas.some(i=>i.sample);
+}
+function reviveIdea(){const old=S.ideas.filter(i=>i.stage<3&&Date.now()-i.created>3*DAY).sort((a,b)=>(a.seen||a.created)-(b.seen||b.created));if(!old.length)return null;const d=Math.floor(Date.now()/DAY);return old[(d+(S.skip||0))%Math.min(old.length,5)]}
+function renderRevive(){const r=reviveIdea();$('rev').hidden=!r;if(r){$('revtx').textContent=r.text.replace(/\[\[|\]\]/g,'');$('rev').dataset.id=r.id}}
+function render(){renderChips();renderRevive();if(F.view==='list')renderList();else drawMap()}
+
+/* capture */
+const cap=$('cap');cap.value=S.draft||'';
+cap.addEventListener('input',()=>{S.draft=cap.value;save();cap.style.height='auto';cap.style.height=Math.max(118,cap.scrollHeight)+'px'});
+function plant(){const t=cap.value.trim();if(!t){cap.focus();return}const n=Date.now();S.ideas.unshift({id:uid(),text:t,stage:0,created:n,updated:n});cap.value='';S.draft='';save();render();const el=document.querySelector('.card');el&&el.classList.add('grow');$('caphint').textContent='انزرعت. اكتب اللي بعدها.';cap.focus()}
+$('plant').onclick=plant;
+cap.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();plant()}});
+
+/* filters */
+$('stages').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;F.stage=+b.dataset.st;render()};
+$('tags').onclick=e=>{const b=e.target.closest('[data-tag]');if(!b)return;F.tag=F.tag===b.dataset.tag?'':b.dataset.tag;render()};
+$('q').oninput=e=>{F.q=e.target.value;renderList()};
+function setView(v){F.view=v;$('vList').setAttribute('aria-pressed',v==='list');$('vMap').setAttribute('aria-pressed',v==='map');$('list').hidden=v!=='list';$('mapv').hidden=v!=='map';render()}
+$('vList').onclick=()=>setView('list');$('vMap').onclick=()=>setView('map');
+
+function go(name){let i=byTitle(name);if(!i){const n=Date.now();i={id:uid(),text:name+'\n',stage:0,created:n,updated:n};S.ideas.unshift(i);save();toast('أنشأت فكرة جديدة باسم الرابط')}open(i.id)}
+$('list').onclick=e=>{
+ const cy=e.target.closest('[data-cy]');if(cy){const i=S.ideas.find(x=>x.id===cy.dataset.cy);i.stage=(i.stage+1)%4;i.updated=Date.now();save();render();toast(`صارت: ${ST[i.stage]}`);return}
+ const tg=e.target.closest('[data-tag]');if(tg){F.tag=tg.dataset.tag;render();return}
+ const lk=e.target.closest('[data-go]');if(lk){go(lk.dataset.go);return}
+ const c=e.target.closest('.card');if(c)open(c.dataset.id)};
+$('revopen').onclick=()=>open($('rev').dataset.id);
+$('revnext').onclick=()=>{S.skip=(S.skip||0)+1;save();renderRevive()};
+$('clearSample').onclick=()=>{S.ideas=S.ideas.filter(i=>!i.sample);save();render()};
+
+/* editor */
+let cur=null;
+function edStages(){$('edStages').innerHTML=ST.map((s,n)=>`<button class="chip" data-es="${n}" aria-pressed="${cur.stage===n}">${ico(n)}${s}</button>`).join('')}
+function edSide(){
+ $('edTitle').textContent=title(cur);
+ const b=backOf(cur);$('edBack').innerHTML=b.length?b.map(o=>`<button class="lk" data-go="${esc(title(o))}">${esc(title(o))}</button>`).join(' · '):'لا شي بعد.';
+ $('edLink').innerHTML='<option value="">+ اربط بفكرة…</option>'+S.ideas.filter(o=>o!==cur).map(o=>`<option>${esc(title(o))}</option>`).join('');
+ $('edDates').textContent=`زُرعت ${ago(cur.created)} · آخر تعديل ${ago(cur.updated)}`}
+function open(id){cur=S.ideas.find(i=>i.id===id);if(!cur)return;cur.seen=Date.now();save();$('et').value=cur.text;edStages();edSide();$('ov').classList.add('on');setTimeout(()=>$('et').focus(),50)}
+function close(){if(!cur)return;if(!cur.text.trim()){S.ideas=S.ideas.filter(i=>i!==cur);save()}cur=null;$('ov').classList.remove('on');render()}
+$('et').oninput=e=>{cur.text=e.target.value;cur.updated=Date.now();delete cur.sample;save();$('edTitle').textContent=title(cur)};
+$('et').onblur=()=>cur&&edSide();
+$('edStages').onclick=e=>{const b=e.target.closest('[data-es]');if(!b)return;cur.stage=+b.dataset.es;cur.updated=Date.now();save();edStages()};
+$('edLink').onchange=e=>{const v=e.target.value;if(!v)return;const ta=$('et'),p=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,p)+`[[${v}]]`+ta.value.slice(p);ta.dispatchEvent(new Event('input'));edSide()};
+$('edBack').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const n=b.dataset.go;close();go(n)}};
+$('edClose').onclick=close;
+$('ov').onclick=e=>{if(e.target===$('ov'))close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let undo=null;
+$('edDel').onclick=()=>{const idx=S.ideas.indexOf(cur);undo={i:cur,idx};S.ideas.splice(idx,1);save();cur=null;$('ov').classList.remove('on');render();toast('انحذفت الفكرة',true)};
+
+/* toast */
+let tt;function toast(m,u){$('toastTx').textContent=m;$('toastBtn').style.display=u?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),u?6000:2200)}
+$('toastBtn').onclick=()=>{if(undo){S.ideas.splice(undo.idx,0,undo.i);undo=null;save();render()}$('toast').classList.remove('on')};
+
+/* map */
+const svg=$('map');
+function drawMap(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const N=S.ideas.slice(0,90),ix=new Map(N.map((i,k)=>[title(i),k])),E=[];
+ N.forEach((i,k)=>linksOf(i.text).forEach(l=>{const j=ix.get(l);if(j!==undefined&&j!==k)E.push([k,j])}));
+ const deg=N.map(()=>0);E.forEach(([a,b])=>{deg[a]++;deg[b]++});
+ const R=Math.min(W,H)*.35,P=N.map((_,k)=>({x:W/2+R*Math.cos(k*2.4),y:H/2+R*Math.sin(k*2.4),vx:0,vy:0}));
+ for(let it=0;it<260;it++){
+  for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){let dx=P[a].x-P[b].x,dy=P[a].y-P[b].y,d2=dx*dx+dy*dy+.01,f=2600/d2,d=Math.sqrt(d2);dx/=d;dy/=d;P[a].vx+=dx*f;P[a].vy+=dy*f;P[b].vx-=dx*f;P[b].vy-=dy*f}
+  E.forEach(([a,b])=>{const dx=P[b].x-P[a].x,dy=P[b].y-P[a].y,d=Math.hypot(dx,dy)||1,f=(d-110)*.03;P[a].vx+=dx/d*f;P[a].vy+=dy/d*f;P[b].vx-=dx/d*f;P[b].vy-=dy/d*f});
+  P.forEach(p=>{p.vx+=(W/2-p.x)*.004;p.vy+=(H/2-p.y)*.004;p.x=Math.max(40,Math.min(W-40,p.x+p.vx*.5));p.y=Math.max(30,Math.min(H-44,p.y+p.vy*.5));p.vx*=.6;p.vy*=.6})}
+ const col=['var(--s0)','var(--s1)','var(--s2)','var(--s3)'],small=W<520;
+ svg.innerHTML=E.map(([a,b])=>`<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="var(--green)" stroke-opacity=".45" stroke-width="1.6"/>`).join('')+
+ N.map((i,k)=>{const r=7+Math.min(deg[k],5)*2,t=title(i),lab=t.length>14?t.slice(0,13)+'…':t,show=!small||deg[k]>0;
+  return`<g data-id="${i.id}" style="cursor:pointer" opacity="${deg[k]?1:.55}"><circle cx="${P[k].x}" cy="${P[k].y}" r="${r+10}" fill="transparent"/><circle cx="${P[k].x}" cy="${P[k].y}" r="${r}" fill="${col[i.stage]}" stroke="var(--card)" stroke-width="2"/>${show?`<text x="${P[k].x}" y="${P[k].y+r+15}" text-anchor="middle" font-size="12" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${esc(lab)}</text>`:''}</g>`}).join('');
+ $('mapmsg').textContent=!N.length?'ازرع أفكار أول، وبتظهر هنا.':E.length?'كل دائرة فكرة، ولونها مرحلتها. الخيوط روابط [[…]] بينها.':'اكتب [[اسم فكرة]] داخل أي فكرة لتربطها، وبتظهر الخيوط هنا.'}
+const ro=new ResizeObserver(()=>F.view==='map'&&drawMap());ro.observe($('fig'));
+svg.onclick=e=>{const g=e.target.closest('[data-id]');if(g)open(g.dataset.id)};
+
+/* backup */
+const dump=()=>JSON.stringify({app:'bothoor',v:1,at:new Date().toISOString(),ideas:S.ideas});
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());toast('انسخت كل الأفكار')}catch(e){$('bPaste').value=dump();$('bPaste').select();toast('حدد النص في المربع وانسخه')}};
+$('bDown').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download='bothoor-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('التنزيل غير متاح هنا، استخدم النسخ')}};
+function merge(txt){try{const d=JSON.parse(txt),arr=Array.isArray(d)?d:d.ideas;if(!Array.isArray(arr))throw 0;const have=new Set(S.ideas.map(i=>i.id));let n=0;arr.forEach(i=>{if(i&&typeof i.text==='string'&&!have.has(i.id)){S.ideas.push({id:String(i.id||uid()),text:i.text,stage:Math.min(3,Math.max(0,+i.stage||0)),created:+i.created||Date.now(),updated:+i.updated||Date.now()});n++}});save();render();toast(`انضافت ${n} فكرة`)}catch(e){toast('النص ما هو نسخة احتياطية صحيحة')}}
+$('bImport').onclick=()=>merge($('bPaste').value);
+$('bFileBtn').onclick=()=>$('bFile').click();
+$('bFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(merge)};
+
+if(!canStore)$('warn').style.display='block';
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
