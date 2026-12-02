@@ -147,7 +147,7 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
  <details id="aiSet"><summary data-i="aiSet"></summary>
   <p class="note" id="aiStat"></p>
   <label for="thr" class="note" data-i="thrL"></label>
-  <input type="range" id="thr" min="0.3" max="0.7" step="0.05">
+  <input type="range" id="thr" min="0.64" max="0.82" step="0.02">
   <div class="rng"><span data-i="thrLo"></span><span data-i="thrHi"></span></div>
   <h3 data-i="keyH"></h3>
   <p class="note" data-i="keyP"></p>
@@ -176,8 +176,8 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 
 <script>
 {
-const KEY='bothoor.v1',VKEY='bothoor.vec',AKEY='bothoor.key',DAY=864e5;
-const MODEL='Xenova/paraphrase-multilingual-MiniLM-L12-v2',LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',QS=320;
+const KEY='bothoor.v1',VKEY='bothoor.vec2',AKEY='bothoor.key',DAY=864e5;
+const MODEL='onnx-community/embeddinggemma-300m-ONNX',PRE='task: sentence similarity | query: ',OLD_MODEL='paraphrase-multilingual',LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',QS=320;
 const CLAUDE_MODEL='claude-haiku-5-5';
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -189,7 +189,7 @@ const GC_COL=['#1f8a50','#2f6db0','#c8962a','#b0408a','#7048e8','#d9480f','#0f7d
 const L={
 ar:{app:'بذور',sub:'اكتب أي شي يطري على بالك، والترتيب علينا.',capPh:'اكتب فكرتك… بالعربي أو English',plant:'ازرعها',hint0:'تنحفظ على جهازك فقط',
 warn:'التخزين غير متاح في هذه النافذة، فأفكارك لن تبقى بعد الإغلاق. انسخها احتياطياً من الأسفل.',
-aicT:'فعّل الفهم الذكي',aicP:'بذور بيفهم معنى أفكارك بالعربي والإنجليزي، ويجمّع المترابط منها في مجموعات تلقائياً. كله على جوالك وبدون نت. يحتاج تنزيل حوالي ١٤٠ ميجا مرة وحدة بس.',aicGo:'فعّله الحين',aicBusy:'أجهّز الفهم الذكي',retry:'حاول مرة ثانية',stayOn:' خلك على النت لين يخلص.',
+aicT:'فعّل الفهم الذكي',aicP:'بذور بيفهم معنى أفكارك بالعربي والإنجليزي، ويجمّع المترابط منها في مجموعات تلقائياً. كله على جوالك وبدون نت. يحتاج تنزيل حوالي ٢٢٠ ميجا مرة وحدة بس، فالأفضل على واي فاي.',aicGo:'فعّله الحين',upT:'تحديث الفهم الذكي',upP:'جهّزت نموذج أدق بكثير في فهم اللهجة وتجميع الأفكار المترابطة. يحتاج تنزيل حوالي ٢٢٠ ميجا مرة وحدة، فالأفضل على واي فاي. وأفكارك ما تتأثر.',upGo:'حدّثه الحين',aicBusy:'أجهّز الفهم الذكي',retry:'حاول مرة ثانية',stayOn:' خلك على النت لين يخلص.',
 prep:'أجهّز المحرك…',dl:(a,b)=>`أنزّل النموذج… ${a} من ${b} ميجا`,reading:(n,m)=>`أفهم أفكارك… ${n} من ${m}`,aiOk:'الفهم الذكي شغّال',aiOff:'أول تشغيل يحتاج نت. شغّل النت وجرّب مرة ثانية.',aiFail:'ما قدرت أشغّل الفهم الذكي هنا، والتطبيق شغّال بالفهم البسيط. صوّر هذي الرسالة لـ Claude:',
 statOn:n=>`شغّال: فاهم ${n} فكرة.`,statOff:'غير مفعّل.',statBusy:'يشتغل…',
 revH:'فكرة قديمة تستاهل نظرة ثانية',revOpen:'افتحها وطوّرها',revNext:'غيرها',
@@ -212,7 +212,7 @@ stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']},
 en:{app:'Bothoor',sub:'Write whatever comes to mind. We’ll sort it out.',capPh:'Write your idea… in English or عربي',plant:'Plant it',hint0:'Saved on this device only',
 warn:'Storage is unavailable in this window, so your ideas won’t survive closing it. Copy a backup below.',
-aicT:'Turn on smart understanding',aicP:'Bothoor will understand the meaning of your ideas in English and Arabic and group related ones automatically. Everything runs on your phone, offline. It needs a one-time download of about 140 MB.',aicGo:'Turn it on',aicBusy:'Setting up smart understanding',retry:'Try again',stayOn:' Stay online until it finishes.',
+aicT:'Turn on smart understanding',aicP:'Bothoor will understand the meaning of your ideas in English and Arabic and group related ones automatically. Everything runs on your phone, offline. It needs a one-time download of about 220 MB, best on Wi-Fi.',aicGo:'Turn it on',upT:'Smart understanding update',upP:'A much better model for understanding dialect and grouping related ideas is ready. It needs a one-time download of about 220 MB, best on Wi-Fi. Your ideas are not affected.',upGo:'Update now',aicBusy:'Setting up smart understanding',retry:'Try again',stayOn:' Stay online until it finishes.',
 prep:'Preparing the engine…',dl:(a,b)=>`Downloading the model… ${a} of ${b} MB`,reading:(n,m)=>`Reading your ideas… ${n} of ${m}`,aiOk:'Smart understanding is on',aiOff:'The first run needs internet. Go online and try again.',aiFail:'Couldn’t start smart understanding here; the app keeps working with basic matching. Send Claude a screenshot of this:',
 statOn:n=>`On: understands ${n} ideas.`,statOff:'Off.',statBusy:'Working…',
 revH:'An old idea worth another look',revOpen:'Open and grow it',revNext:'Another one',
@@ -240,7 +240,7 @@ function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):nul
 let S=load();
 const fresh=!S;
 if(!S)S={ideas:[],skip:0,draft:''};
-S.thr=S.thr||.45;S.gn=S.gn||{};S.lang=S.lang||'ar';
+if(S.mv!==2){S.thr=.72;S.mv=2}S.gn=S.gn||{};S.lang=S.lang||'ar';
 const t=(k,...a)=>{const v=L[S.lang][k];return typeof v==='function'?v(...a):v};
 if(fresh){const n=Date.now();S.ideas=L.ar.samples.map((x,k)=>({id:uid(),text:x,stage:k===1?1:0,created:n-(9-k*3)*DAY,updated:n-(9-k*3)*DAY,sample:1}))}
 let GC=null,REL=new Map();
@@ -275,19 +275,21 @@ let tV;function saveV(){clearTimeout(tV);tV=setTimeout(()=>{try{const live=new S
 function vec(i){if(i._v)return i._v;const x=V.get(i.id);return x&&x.h===hs(i.text)?x.v:null}
 const dot=(a,b)=>{let s=0;for(let k=0;k<a.length;k++)s+=a[k]*b[k];return s};
 const AI={step:'',ready:false,busy:false,ext:null,err:''};
-async function emb(x){const o=await AI.ext(x.slice(0,800),{pooling:'mean',normalize:true});return unit(Float32Array.from(o.data))}
+async function emb(x){const o=await AI.ext(PRE+x.slice(0,800),{pooling:'mean',normalize:true});return unit(Float32Array.from(o.data))}
 async function embedIdea(i){const x=i.text;V.set(i.id,{v:await emb(x),h:hs(x)});GC=null;REL.clear()}
 async function backfill(){const todo=S.ideas.filter(i=>!vec(i));let n=0;for(const i of todo){aiUI(t('reading',++n,todo.length));await embedIdea(i)}saveV();save()}
 async function aiLoad(user){if(AI.busy||AI.ready)return;AI.busy=true;AI.err='';aiUI(t('prep'));
  try{if(window.__bothoorMock)AI.ext=window.__bothoorMock;else{AI.step='engine';const T=await import(LIB);T.env.allowLocalModels=false;try{T.env.backends.onnx.wasm.numThreads=1;T.env.backends.onnx.wasm.proxy=false}catch(e){}AI.step='model';const fl={};
-  AI.ext=await T.pipeline('feature-extraction',MODEL,{dtype:'q8',device:'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total){fl[p.file]=[p.loaded,p.total];let a=0,b=0;for(const f in fl){a+=fl[f][0];b+=fl[f][1]}aiUI(t('dl',Math.round(a/1048576),Math.round(b/1048576)),a/b)}}})}
+  AI.ext=await T.pipeline('feature-extraction',MODEL,{dtype:'q4',device:'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total){fl[p.file]=[p.loaded,p.total];let a=0,b=0;for(const f in fl){a+=fl[f][0];b+=fl[f][1]}aiUI(t('dl',Math.round(a/1048576),Math.round(b/1048576)),a/b)}}})}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  AI.step='test';await emb('test');AI.ready=true;S.ai=1;save();await backfill();AI.busy=false;render();aiUI();titleSoon();if(user)toast(t('aiOk'))
+  AI.step='test';await emb('test');AI.ready=true;S.ai=1;S.aiModel=MODEL;save();cleanOld();await backfill();AI.busy=false;render();aiUI();titleSoon();if(user)toast(t('aiOk'))
  }catch(e){AI.busy=false;AI.err=navigator.onLine===false?t('aiOff'):t('aiFail')+'\n['+(AI.step||'start')+'] '+String(e&&(e.message||e.name)||e).slice(0,220);aiUI();console.error(e)}}
+async function cleanOld(){try{localStorage.removeItem('bothoor.vec');const c=await caches.open('transformers-cache');for(const r of await c.keys())if(r.url.includes(OLD_MODEL))await c.delete(r)}catch(e){}}
+const upgrade=()=>S.ai&&S.aiModel!==MODEL&&!AI.ready;
 function aiUI(msg,frac){const c=$('aic'),busy=AI.busy;c.hidden=AI.ready&&!busy;
  if(!c.hidden){$('aicT').textContent=busy?t('aicBusy'):t('aicT');$('aicBar').hidden=!busy;$('aicGo').hidden=busy;
   if(busy){$('aicP').textContent=(msg||'…')+(S.ai?'':t('stayOn'));if(frac!==undefined)$('aicBar').firstChild.style.width=Math.round(frac*100)+'%'}
-  else{$('aicP').textContent=AI.err||t('aicP');$('aicGo').textContent=AI.err?t('retry'):t('aicGo')}}
+  else{if(upgrade()&&!AI.err)$('aicT').textContent=t('upT');$('aicP').textContent=AI.err||(upgrade()?t('upP'):t('aicP'));$('aicGo').textContent=AI.err?t('retry'):upgrade()?t('upGo'):t('aicGo')}}
  $('aiStat').textContent=AI.ready?t('statOn',S.ideas.filter(i=>vec(i)).length):busy?(msg||t('statBusy')):t('statOff')}
 
 /* ---------- التشابه والتجميع ---------- */
@@ -296,15 +298,16 @@ function related(i,k=4){const key=i.id+':'+k;if(i.id!=='_cap'&&REL.has(key))retu
  const r=S.ideas.filter(o=>o.id!==i.id&&!blocked(i,o)).map(o=>{const m=sim(i,o);return[o,m.s,m.ok]}).filter(x=>x[2]).sort((a,b)=>b[1]-a[1]).slice(0,k);
  if(i.id!=='_cap')REL.set(key,r);return r}
 function joinScore(i,g){if(g.m.some(o=>blocked(i,o)))return -1;const v=vec(i);
- if(v&&g.sum){let n=0;for(const x of g.sum)n+=x*x;return dot(v,g.sum)/(Math.sqrt(n)||1)-S.thr}
+ if(v&&g.m.every(o=>vec(o))){let s=0;for(const o of g.m)s+=dot(v,vec(o));return s/g.m.length-S.thr}
  let b=-1;for(const o of g.m)b=Math.max(b,kcos(info(i).v,info(o).v));return b-KT}
-function addTo(g,i){g.m.push(i);const v=vec(i);if(v){if(!g.sum)g.sum=new Float32Array(v.length);for(let j=0;j<v.length;j++)g.sum[j]+=v[j]}}
+function addTo(g,i){g.m.push(i)}
+function linkGG(A,B){if(A.m.some(x=>B.m.some(y=>blocked(x,y))))return -1;if(!A.m.every(vec)||!B.m.every(vec))return -1;let s=0;for(const x of A.m)for(const y of B.m)s+=dot(vec(x),vec(y));return s/(A.m.length*B.m.length)}
 function groups(){if(GC)return GC;const out=[];
- for(const i of S.ideas.slice().sort((a,b)=>a.created-b.created)){let best=null,bs=0;for(const g of out){const s=joinScore(i,g);if(s>=bs&&(!best||s>bs)){bs=s;best=g}}
+ for(const i of S.ideas.slice().sort((a,b)=>a.created-b.created)){let best=null,bs=-1;for(const g of out){const s=joinScore(i,g);if(s>=0&&s>bs){bs=s;best=g}}
   if(best)addTo(best,i);else{const g={m:[]};addTo(g,i);out.push(g)}}
  let merged=true;while(merged){merged=false;
-  for(let a=0;a<out.length&&!merged;a++)for(let b=a+1;b<out.length&&!merged;b++){const A=out[a],B=out[b];if(!A.sum||!B.sum||A.m.some(x=>B.m.some(y=>blocked(x,y))))continue;
-   if(unitDot(A.sum,B.sum)>=S.thr+.05){B.m.forEach(i=>addTo(A,i));out.splice(b,1);merged=true}}}
+  for(let a=0;a<out.length&&!merged;a++)for(let b=a+1;b<out.length&&!merged;b++){const A=out[a],B=out[b];
+   if(linkGG(A,B)>=S.thr){B.m.forEach(i=>addTo(A,i));out.splice(b,1);merged=true}}}
  out.forEach(g=>{g.m.sort((a,b)=>a.created-b.created);g.a=g.m[0].id;g.sig=hs(g.m.map(i=>i.id).sort().join(','));g.last=Math.max(...g.m.map(i=>i.updated))});
  const multi=out.filter(g=>g.m.length>1).sort((a,b)=>b.last-a.last);multi.forEach((g,k)=>g.col=GC_COL[k%GC_COL.length]);
  return GC=out}
@@ -345,7 +348,7 @@ function applyLang(){const ar=S.lang==='ar';document.documentElement.lang=S.lang
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
  $('langBtn').textContent=t('langBtn');if(!$('caphint').dataset.k)$('caphint').textContent=t('hint0');keyUI();aiUI()}
 function keyUI(){$('keyStat').textContent=apiKey()?t('keySet'):t('keyNone');$('key').value='';$('keyDel').hidden=!apiKey()}
-const okF=i=>{const q=F.q.trim();return(F.stage<0||i.stage===F.stage)&&(!q||i.text.toLowerCase().includes(q.toLowerCase())||(F.qv&&vec(i)&&dot(F.qv,vec(i))>=S.thr-.08))};
+const okF=i=>{const q=F.q.trim();return(F.stage<0||i.stage===F.stage)&&(!q||i.text.toLowerCase().includes(q.toLowerCase())||(F.qv&&vec(i)&&dot(F.qv,vec(i))>=S.thr-.1))};
 const score=i=>{const q=F.q.trim();return !q?0:(i.text.toLowerCase().includes(q.toLowerCase())?2:0)+(F.qv&&vec(i)?dot(F.qv,vec(i)):0)};
 function card(i){const g=groupOf(i),gc=g&&g.m.length>1?g.col:'';return`<article class="card" data-id="${i.id}"><button class="st" data-cy="${i.id}" title="${esc(t('stageTip',t('stages')[i.stage]))}" aria-label="${esc(t('stageTip',t('stages')[i.stage]))}">${ico(i.stage)}</button><div><div class="tx" dir="auto">${esc(i.text)}</div><div class="meta">${F.view!=='groups'&&gc?`<span class="dot" style="--c:${gc}" dir="auto">${esc(gname(g))}</span>`:''}<span>${t('stages')[i.stage]}</span><span>${ago(i.created)}</span></div></div></article>`}
 function renderChips(){const c=[0,1,2,3].map(n=>S.ideas.filter(i=>i.stage===n).length);
@@ -371,7 +374,7 @@ const cap=$('cap');cap.value=S.draft||'';
 let te,eseq=0;
 async function echo(){const x=cap.value.trim(),el=$('echo');if(x.length<6){el.hidden=true;return}
  const tmp={id:'_cap',text:x,created:Date.now()},my=++eseq;if(AI.ready){const v=await emb(x);if(my!==eseq)return;tmp._v=v}
- VC.delete('_cap');let bg=null,bs=0;for(const g of groups()){if(g.m.length<2)continue;const s=joinScore(tmp,g);if(s>=bs){bs=s;bg=g}}
+ VC.delete('_cap');let bg=null,bs=-1;for(const g of groups()){if(g.m.length<2)continue;const s=joinScore(tmp,g);if(s>=0&&s>bs){bs=s;bg=g}}
  const r=related(tmp,3);VC.delete('_cap');
  if(!bg&&!r.length){el.hidden=true;return}
  el.hidden=false;el.innerHTML=(bg?`<div>${t('willJoin')} <b dir="auto">${esc(gname(bg))}</b></div>`:'')+(r.length?`<div>${t('near')}</div>`+r.map(([o])=>`<button data-open="${o.id}" dir="auto">${esc(snip(o,40))}</button>`).join(''):'')}
@@ -465,7 +468,7 @@ $('bFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(merge)};
 
 if(!canStore)$('warn').style.display='block';
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-applyLang();render();if(S.ai)aiLoad(false);else titleSoon(1500);
+applyLang();render();if(S.ai&&S.aiModel===MODEL)aiLoad(false);else titleSoon(1500);
 }
 </script>
 </body>
