@@ -151,6 +151,23 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
  <section id="mapv" hidden><div class="fig" id="fig"><svg id="map"></svg><div class="msg" id="mapmsg"></div></div></section>
  <p class="note" id="samplenote" hidden><span data-i="sampleNote"></span> <button class="lk" id="clearSample" data-i="clearSample"></button></p>
 
+ <details id="acct"><summary id="acctSum"></summary>
+  <div id="acctOut">
+   <p class="note" data-i="acctP"></p>
+   <div class="row" style="margin-bottom:8px"><input type="text" id="aEmail" inputmode="email" autocomplete="username" dir="ltr" data-ip="email" data-ia="email"></div>
+   <div class="row" style="margin-bottom:8px"><input type="password" id="aPass" autocomplete="current-password" dir="ltr" data-ip="pass" data-ia="pass"></div>
+   <div class="row"><button class="pri" id="aIn" data-i="signIn"></button><button id="aUp" data-i="signUp"></button><button class="lk" id="aForgot" data-i="forgot"></button></div>
+  </div>
+  <div id="acctRec" hidden>
+   <p class="note" data-i="recoverP"></p>
+   <div class="row"><input type="password" id="aNew" autocomplete="new-password" dir="ltr" data-ip="newPass" data-ia="newPass" style="flex:1 1 220px"><button class="pri" id="aNewOk" data-i="savePass"></button></div>
+  </div>
+  <div id="acctIn" hidden>
+   <p id="aWho"></p>
+   <div class="row"><button class="pri" id="aSync" data-i="syncNow"></button><button id="aOut" data-i="signOut"></button></div>
+  </div>
+  <p class="note" id="acctMsg" role="status"></p>
+ </details>
  <details id="aiSet"><summary data-i="aiSet"></summary>
   <p class="note" id="aiStat"></p>
   <label for="thr" class="note" data-i="thrL"></label>
@@ -214,7 +231,7 @@ joined:n=>`انزرعت وانضافت لـ «${n}».`,newSeed:'انزرعت. ب
 stageNow:s=>`صارت: ${s}`,deleted:'انحذفت الفكرة',unlinked:'فكّيت الارتباط',copied:'انسخت كل الأفكار',selectCopy:'حدد النص في المربع وانسخه',noDl:'التنزيل غير متاح هنا، استخدم النسخ',imported:n=>`انضافت ${n} فكرة`,badImport:'النص ما هو نسخة احتياطية صحيحة',
 dated:(a,b)=>`انزرعت ${a} · آخر تعديل ${b}`,today:'اليوم',yest:'أمس',daysAgo:d=>`قبل ${d} يوم`,
 mapNone:'ازرع أفكار أول، وبتظهر هنا.',mapMsg:'كل دائرة فكرة ولونها مجموعتها، والخطوط تربط الأفكار القريبة في المعنى.',mapNoEdge:'لما تتقارب أفكارك في المعنى، بتظهر الخطوط هنا.',
-stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',makePlan:'حوّلها لخطة',planBusy:'Claude يقرأ أفكار المجموعة ويجهّز الخطة…',planNeedKey:'الخطط تحتاج مفتاح Claude من الإعدادات تحت.',needKey:'حط مفتاح Claude هنا أول عشان أقدر أسوي الخطط والعناوين.',goal:'الهدف',nextStep:'ابدأ اليوم بـ:',doneOf:(a,b)=>`أنجزت ${a} من ${b}`,allDone:'أنجزت كل الخطوات، فكرتك صارت واقع.',planStale:'انضافت أفكار جديدة بعد الخطة.',updatePlan:'حدّث الخطة',notYet:'الصورة ما اكتملت للحين',askH:'أسئلة تساعدك تكمّل الفكرة. اضغط على سؤال وجاوبه كفكرة جديدة:',tryAgain:'حاول مرة ثانية',planErr:'ما قدرت أسوي الخطة: ',
+stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',acct:'الحساب والمزامنة',acctOff:'غير مسجّل',acctOn:'مسجّل',acctP:'سجّل دخول عشان تنحفظ أفكارك أونلاين وتلقاها في أي جهاز. التطبيق يضل يشتغل بدون نت، والمزامنة تصير لما يكون فيه نت.',email:'الإيميل',pass:'كلمة المرور',signIn:'دخول',signUp:'حساب جديد',forgot:'نسيت كلمة المرور؟',signOut:'خروج',syncNow:'زامن الحين',newPass:'كلمة مرور جديدة',savePass:'احفظها',signedAs:e=>`مسجّل باسم ${e}`,lastSync:x=>`آخر مزامنة: ${x}`,neverSync:'ما تمت مزامنة للحين.',syncing:'أزامن…',offlineSync:'ما في نت الحين، بزامن لما يرجع.',syncErr:'تعذّرت المزامنة: ',needCreds:'اكتب الإيميل وكلمة المرور.',needEmail:'اكتب إيميلك أول.',badLogin:'الإيميل أو كلمة المرور غلط.',confirmFirst:'أكّد إيميلك أول من الرسالة اللي وصلتك.',checkEmail:'وصلتك رسالة على الإيميل. افتح الرابط اللي فيها عشان تأكد حسابك.',resetSent:'أرسلت لك رابط لتغيير كلمة المرور على إيميلك.',recoverP:'اكتب كلمة مرور جديدة لحسابك.',passChanged:'تغيّرت كلمة المرور، وأنت مسجّل دخول.',passShort:'كلمة المرور لازم تكون ٨ أحرف أو أكثر.',loadFail:'ما قدرت أحمّل نظام الحساب، تأكد من النت.',justNow:'الحين',minsAgo:n=>`قبل ${n} دقيقة`,hoursAgo:n=>`قبل ${n} ساعة`,signedOut:'سجّلت خروج. أفكارك تضل على هذا الجهاز.',makePlan:'حوّلها لخطة',planBusy:'Claude يقرأ أفكار المجموعة ويجهّز الخطة…',planNeedKey:'الخطط تحتاج مفتاح Claude من الإعدادات تحت.',needKey:'حط مفتاح Claude هنا أول عشان أقدر أسوي الخطط والعناوين.',goal:'الهدف',nextStep:'ابدأ اليوم بـ:',doneOf:(a,b)=>`أنجزت ${a} من ${b}`,allDone:'أنجزت كل الخطوات، فكرتك صارت واقع.',planStale:'انضافت أفكار جديدة بعد الخطة.',updatePlan:'حدّث الخطة',notYet:'الصورة ما اكتملت للحين',askH:'أسئلة تساعدك تكمّل الفكرة. اضغط على سؤال وجاوبه كفكرة جديدة:',tryAgain:'حاول مرة ثانية',planErr:'ما قدرت أسوي الخطة: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']},
 en:{app:'Bothoor',sub:'Write whatever comes to mind. We’ll sort it out.',capPh:'Write your idea… in English or عربي',plant:'Plant it',hint0:'Saved on this device only',
 warn:'Storage is unavailable in this window, so your ideas won’t survive closing it. Copy a backup below.',
@@ -237,7 +254,7 @@ joined:n=>`Planted and added to “${n}”.`,newSeed:'Planted. It’ll join a gr
 stageNow:s=>`Now: ${s}`,deleted:'Idea deleted',unlinked:'Unlinked',copied:'Copied all ideas',selectCopy:'Select the text in the box and copy it',noDl:'Downloads aren’t available here; use Copy',imported:n=>`Added ${n} ideas`,badImport:'That text isn’t a valid backup',
 dated:(a,b)=>`Planted ${a} · edited ${b}`,today:'today',yest:'yesterday',daysAgo:d=>`${d} days ago`,
 mapNone:'Plant some ideas first and they’ll show here.',mapMsg:'Each dot is an idea, coloured by its group; lines join ideas close in meaning.',mapNoEdge:'When your ideas get close in meaning, lines will appear here.',
-stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',makePlan:'Turn into a plan',planBusy:'Claude is reading this group and drafting a plan…',planNeedKey:'Plans need a Claude key in settings below.',needKey:'Add a Claude key here first so I can make plans and titles.',goal:'Goal',nextStep:'Start today with:',doneOf:(a,b)=>`${a} of ${b} done`,allDone:'Every step done — your idea is real now.',planStale:'New ideas joined after this plan.',updatePlan:'Update plan',notYet:'The picture isn’t complete yet',askH:'Questions to help you finish the idea. Tap one and answer it as a new idea:',tryAgain:'Try again',planErr:'Couldn’t make the plan: ',
+stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',acct:'Account & sync',acctOff:'signed out',acctOn:'signed in',acctP:'Sign in so your ideas are saved online and show up on any device. The app keeps working offline; syncing happens whenever you’re online.',email:'Email',pass:'Password',signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',signOut:'Sign out',syncNow:'Sync now',newPass:'New password',savePass:'Save it',signedAs:e=>`Signed in as ${e}`,lastSync:x=>`Last sync: ${x}`,neverSync:'Not synced yet.',syncing:'Syncing…',offlineSync:'You’re offline; I’ll sync when you’re back.',syncErr:'Sync failed: ',needCreds:'Enter your email and password.',needEmail:'Enter your email first.',badLogin:'Wrong email or password.',confirmFirst:'Confirm your email first using the message we sent you.',checkEmail:'We sent you an email. Open the link in it to confirm your account.',resetSent:'We emailed you a link to reset your password.',recoverP:'Type a new password for your account.',passChanged:'Password changed, and you’re signed in.',passShort:'Password must be at least 8 characters.',loadFail:'Couldn’t load the account system; check your connection.',justNow:'just now',minsAgo:n=>`${n} min ago`,hoursAgo:n=>`${n} h ago`,signedOut:'Signed out. Your ideas stay on this device.',makePlan:'Turn into a plan',planBusy:'Claude is reading this group and drafting a plan…',planNeedKey:'Plans need a Claude key in settings below.',needKey:'Add a Claude key here first so I can make plans and titles.',goal:'Goal',nextStep:'Start today with:',doneOf:(a,b)=>`${a} of ${b} done`,allDone:'Every step done — your idea is real now.',planStale:'New ideas joined after this plan.',updatePlan:'Update plan',notYet:'The picture isn’t complete yet',askH:'Questions to help you finish the idea. Tap one and answer it as a new idea:',tryAgain:'Try again',planErr:'Couldn’t make the plan: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']}};
 
 /* ---------- الحالة ---------- */
@@ -250,7 +267,7 @@ if(S.mv!==2){S.thr=.72;S.mv=2}S.gn=S.gn||{};S.lang=S.lang||'ar';
 const t=(k,...a)=>{const v=L[S.lang][k];return typeof v==='function'?v(...a):v};
 if(fresh){const n=Date.now();S.ideas=L.ar.samples.map((x,k)=>({id:uid(),text:x,stage:k===1?1:0,created:n-(9-k*3)*DAY,updated:n-(9-k*3)*DAY,sample:1}))}
 let GC=null,REL=new Map();
-let t0;function save(){GC=null;REL.clear();IDF=null;clearTimeout(t0);t0=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='_v'||k==='_t0'?undefined:v))}catch(e){canStore=false;$('warn').style.display='block'}},250)}
+let t0;function save(){try{syncSoon(4000)}catch(e){}GC=null;REL.clear();IDF=null;clearTimeout(t0);t0=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='_v'||k==='_t0'?undefined:v))}catch(e){canStore=false;$('warn').style.display='block'}},250)}
 const F={q:'',qv:null,stage:-1,view:'groups',ren:null};
 const snip=(i,n=60)=>{const s=i.text.replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s};
 
@@ -342,7 +359,7 @@ async function titleGroups(force){const k=apiKey();if(!k||TT.busy)return;
    body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:600,system:'You title groups of short personal notes (ideas). For each group, write one short, specific title of 2 to 5 words that captures what its notes have in common. Write each title in the language most of that group\'s notes use: Arabic (clear, simple, Gulf-friendly) or English. No quotes, emojis or trailing punctuation. Reply with JSON only, exactly {"titles":["...", "..."]}, one title per group, in order.',messages:[{role:'user',content:body}]})});
   if(!r.ok){let m='';try{const d=await r.json();m=d.error&&d.error.message||''}catch(e){}throw{st:r.status,m}}
   const d=await r.json(),txt=(d.content||[]).map(c=>c.text||'').join(''),j=JSON.parse((txt.match(/\{[\s\S]*\}/)||['{}'])[0]),arr=Array.isArray(j.titles)?j.titles:[];
-  let n=0;todo.forEach((g,x)=>{const ti=String(arr[x]||'').replace(/["“”«»]/g,'').trim().slice(0,48);if(!ti)return;g.m.forEach(i=>{if(S.gn[i.id]&&S.gn[i.id].by!=='me')delete S.gn[i.id]});S.gn[g.a]={n:ti,by:'ai',sig:g.sig};n++});
+  let n=0;todo.forEach((g,x)=>{const ti=String(arr[x]||'').replace(/["“”«»]/g,'').trim().slice(0,48);if(!ti)return;g.m.forEach(i=>{if(S.gn[i.id]&&S.gn[i.id].by!=='me')delete S.gn[i.id]});S.gn[g.a]={n:ti,by:'ai',sig:g.sig,at:Date.now()};n++});
   $('keyStat').textContent=t('keyOk',n);save()
  }catch(e){$('keyStat').textContent=e&&e.st===401?t('keyBad'):t('keyErr')+(e&&e.st?e.st+' ':'')+String(e&&(e.m||e.message)||'').slice(0,120)}
  TT.busy=false;render();planSoon()}
@@ -382,11 +399,74 @@ function planHTML(g){const p=planOf(g);
  const n=p.steps.filter(x=>x.done).length;
  return`<div class="plan"><p class="pk">${t('goal')}</p><p class="goal" dir="auto">${esc(p.goal)}</p>${p.next&&n<p.steps.length?`<div class="next" dir="auto"><b>${t('nextStep')}</b> ${esc(p.next)}</div>`:''}<ol class="steps">${p.steps.map((x,k)=>`<li class="${x.done?'ok':''}"><label><input type="checkbox" data-step="${g.a}:${k}" ${x.done?'checked':''}><span dir="auto"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></label></li>`).join('')}</ol>${ask}<div class="row"><span class="note" style="flex:1">${n===p.steps.length&&n?t('allDone'):t('doneOf',n,p.steps.length)}</span>${stale}<button data-plan="${g.a}">${t('updatePlan')}</button></div>${err}</div>`}
 
+
+/* ---------- الحساب والمزامنة ---------- */
+const SB_URL='https://venkqbroqsymcdqkihew.supabase.co',SB_KEY='sb_publishable_34kO0l09s8KQmdHzrG4zag_FcIwYHJR',SB_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm',SITE='https://bn-abdullah.github.io/bothoor/';
+const EPOCH='1970-01-01T00:00:00+00:00';
+S.sync=S.sync||{at:EPOCH,h:{}};
+const SY={sb:null,user:null,busy:false,again:false,timer:0,msg:'',recovery:false,loading:null};
+function sb(){if(SY.sb)return Promise.resolve(SY.sb);if(SY.loading)return SY.loading;
+ SY.loading=import(SB_LIB).then(m=>{const c=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+  c.auth.onAuthStateChange((ev,ses)=>{SY.user=ses&&ses.user||null;if(ev==='PASSWORD_RECOVERY'){SY.recovery=true;$('acct').open=true}acctUI();if(SY.user&&ev!=='SIGNED_OUT')syncSoon(400)});
+  SY.sb=c;return c}).catch(e=>{SY.loading=null;throw e});return SY.loading}
+const hasSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
+const ideaData=i=>{const{_v,_t0,sample,...d}=i;return d};
+function recs(){const r=new Map();
+ S.ideas.forEach(i=>{if(!i.sample)r.set('idea:'+i.id,{kind:'idea',id:i.id,data:ideaData(i),u:Math.max(i.updated||0,i.mt||0,i.created||0)})});
+ for(const id in S.gn)r.set('name:'+id,{kind:'name',id,data:S.gn[id],u:S.gn[id].at||0});
+ for(const id in S.plans)r.set('plan:'+id,{kind:'plan',id,data:S.plans[id],u:Math.max(S.plans[id].at||0,S.plans[id].mt||0)});return r}
+const jh=d=>hs(JSON.stringify(d));
+function applyRemote(r,loc){const k=r.kind+':'+r.id,l=loc.get(k);
+ const put=d=>{if(r.kind==='idea'){if(!d||typeof d.text!=='string')return;const o={...d,id:String(r.id),text:String(d.text)};const ix=S.ideas.findIndex(i=>i.id===o.id);if(ix>=0)S.ideas[ix]=o;else S.ideas.push(o)}
+  else if(r.kind==='name'){if(d&&typeof d.n==='string')S.gn[r.id]=d}else if(r.kind==='plan'){if(d&&typeof d.goal==='string')S.plans[r.id]=d}};
+ const del=()=>{if(r.kind==='idea')S.ideas=S.ideas.filter(i=>i.id!==String(r.id));else if(r.kind==='name')delete S.gn[r.id];else delete S.plans[r.id]};
+ if(r.deleted){if(!l){delete S.sync.h[k];return false}if(S.sync.h[k]===jh(l.data)||l.u<=r.updated_at){del();delete S.sync.h[k];loc.delete(k);return true}return false}
+ const rh=jh(r.data);if(!l){put(r.data);S.sync.h[k]=rh;return true}
+ const lh=jh(l.data);if(lh===rh){S.sync.h[k]=rh;return false}
+ if(S.sync.h[k]===lh||r.updated_at>=l.u){put(r.data);S.sync.h[k]=rh;return true}return false}
+function syncSoon(ms=3000){clearTimeout(SY.timer);if(!SY.user)return;SY.timer=setTimeout(syncNow,ms)}
+async function syncNow(){if(!SY.user)return acctUI();if(!navigator.onLine){SY.msg=t('offlineSync');return acctUI()}
+ if(SY.busy){SY.again=true;return}SY.busy=true;SY.msg=t('syncing');acctUI();
+ try{const c=await sb(),uid=SY.user.id;let changed=false,from=S.sync.at||EPOCH,loc=recs();
+  for(;;){const{data,error}=await c.from('items').select('kind,id,data,deleted,updated_at,server_at').gt('server_at',from).order('server_at',{ascending:true}).limit(500);if(error)throw error;
+   for(const r of data){if(applyRemote(r,loc))changed=true;from=r.server_at}if(data.length<500)break}
+  S.sync.at=from;loc=recs();const rows=[];
+  loc.forEach((x,k)=>{const h=jh(x.data);if(S.sync.h[k]!==h)rows.push({row:{user_id:uid,kind:x.kind,id:x.id,data:x.data,deleted:false,updated_at:x.u||Date.now()},k,h})});
+  for(const k in S.sync.h)if(!loc.has(k)){const ix=k.indexOf(':');rows.push({row:{user_id:uid,kind:k.slice(0,ix),id:k.slice(ix+1),data:null,deleted:true,updated_at:Date.now()},k,h:null})}
+  for(let i=0;i<rows.length;i+=200){const part=rows.slice(i,i+200);const{error}=await c.from('items').upsert(part.map(x=>x.row),{onConflict:'user_id,kind,id'});if(error)throw error;
+   part.forEach(x=>{if(x.h===null)delete S.sync.h[x.k];else S.sync.h[x.k]=x.h})}
+  S.sync.last=Date.now();SY.msg='';GC=null;REL.clear();IDF=null;
+  try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='_v'||k==='_t0'?undefined:v))}catch(e){}
+  if(changed){render();if(AI.ready)backfill().then(()=>{render();titleSoon()})}
+ }catch(e){SY.msg=t('syncErr')+String(e&&(e.message||e.msg)||e).slice(0,140)}
+ SY.busy=false;acctUI();if(SY.again){SY.again=false;syncSoon(500)}}
+function since(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return t('justNow');if(m<60)return t('minsAgo',m);if(m<24*60)return t('hoursAgo',Math.floor(m/60));return ago(ts)}
+function acctUI(){const u=SY.user;$('acctSum').textContent=t('acct')+' · '+(u?t('acctOn'):t('acctOff'));
+ $('acctOut').hidden=!!u||SY.recovery;$('acctRec').hidden=!SY.recovery;$('acctIn').hidden=!u||SY.recovery;
+ if(u)$('aWho').textContent=t('signedAs',u.email||'');
+ $('acctMsg').textContent=SY.msg||(u&&!SY.recovery?(S.sync.last?t('lastSync',since(S.sync.last)):t('neverSync')):'')}
+const amsg=m=>{SY.msg=m;acctUI()};
+const authErr=e=>{const m=String(e&&e.message||e);return /invalid login/i.test(m)?t('badLogin'):/not confirmed/i.test(m)?t('confirmFirst'):/fetch|network|import/i.test(m)?t('loadFail'):m.slice(0,160)};
+$('aIn').onclick=async()=>{const em=$('aEmail').value.trim(),pw=$('aPass').value;if(!em||!pw)return amsg(t('needCreds'));
+ try{const c=await sb();const{error}=await c.auth.signInWithPassword({email:em,password:pw});if(error)throw error;$('aPass').value='';amsg('')}catch(e){amsg(authErr(e))}};
+$('aUp').onclick=async()=>{const em=$('aEmail').value.trim(),pw=$('aPass').value;if(!em||!pw)return amsg(t('needCreds'));if(pw.length<8)return amsg(t('passShort'));
+ try{const c=await sb();const{data,error}=await c.auth.signUp({email:em,password:pw,options:{emailRedirectTo:SITE}});if(error)throw error;$('aPass').value='';amsg(data&&data.session?'':t('checkEmail'))}catch(e){amsg(authErr(e))}};
+$('aForgot').onclick=async()=>{const em=$('aEmail').value.trim();if(!em)return amsg(t('needEmail'));
+ try{const c=await sb();const{error}=await c.auth.resetPasswordForEmail(em,{redirectTo:SITE});if(error)throw error;amsg(t('resetSent'))}catch(e){amsg(authErr(e))}};
+$('aNewOk').onclick=async()=>{const pw=$('aNew').value;if(pw.length<8)return amsg(t('passShort'));
+ try{const c=await sb();const{error}=await c.auth.updateUser({password:pw});if(error)throw error;$('aNew').value='';SY.recovery=false;amsg(t('passChanged'));syncSoon(300)}catch(e){amsg(authErr(e))}};
+$('aSync').onclick=()=>syncNow();
+$('aOut').onclick=async()=>{try{const c=await sb();await c.auth.signOut({scope:'local'})}catch(e){}SY.user=null;S.sync={at:EPOCH,h:{}};save();amsg(t('signedOut'))};
+$('acct').addEventListener('toggle',()=>{if($('acct').open&&!SY.sb)sb().then(()=>acctUI()).catch(()=>amsg(t('loadFail')))});
+addEventListener('online',()=>syncSoon(800));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncSoon(800)});
+setInterval(()=>{if(document.visibilityState==='visible')syncSoon(0)},90000);
+
 /* ---------- الرسم ---------- */
 function ago(ts){const d=Math.floor((Date.now()-ts)/DAY);if(d<1)return t('today');if(d<2)return t('yest');if(d<30)return t('daysAgo',d);return new Date(ts).toLocaleDateString(t('locale'),{day:'numeric',month:'long',year:'numeric'})}
 function applyLang(){const ar=S.lang==='ar';document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';document.title=t('app');
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
- $('langBtn').textContent=t('langBtn');if(!$('caphint').dataset.k)$('caphint').textContent=t('hint0');keyUI();aiUI()}
+ $('langBtn').textContent=t('langBtn');acctUI();if(!$('caphint').dataset.k)$('caphint').textContent=t('hint0');keyUI();aiUI()}
 function keyUI(){$('keyStat').textContent=apiKey()?t('keySet'):t('keyNone');$('key').value='';$('keyDel').hidden=!apiKey()}
 const okF=i=>{const q=F.q.trim();return(!q||i.text.toLowerCase().includes(q.toLowerCase())||(F.qv&&vec(i)&&dot(F.qv,vec(i))>=S.thr-.1))};
 const score=i=>{const q=F.q.trim();return !q?0:(i.text.toLowerCase().includes(q.toLowerCase())?2:0)+(F.qv&&vec(i)?dot(F.qv,vec(i)):0)};
@@ -437,9 +517,9 @@ function listClick(e){const pb=e.target.closest('[data-plan]');if(pb){makePlan(p
  const rn=e.target.closest('[data-ren]');if(rn){F.ren=rn.dataset.ren;render();return}
  const c=e.target.closest('.card');if(c)open(c.dataset.id)}
 $('groups').onclick=listClick;$('list').onclick=listClick;
-$('groups').addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;const[a,k]=c.dataset.step.split(':'),g=groups().find(x=>x.a===a),p=g&&planOf(g);if(!p||!p.steps[+k])return;p.steps[+k].done=c.checked;save();render()});
+$('groups').addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;const[a,k]=c.dataset.step.split(':'),g=groups().find(x=>x.a===a),p=g&&planOf(g);if(!p||!p.steps[+k])return;p.steps[+k].done=c.checked;p.mt=Date.now();save();render()});
 $('groups').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('[data-rf]');if(!f)return;const g=groups().find(x=>x.a===f.dataset.rf),v=$('renIn').value.trim();
- if(g){g.m.forEach(i=>delete S.gn[i.id]);if(v)S.gn[g.a]={n:v.slice(0,48),by:'me',sig:g.sig}}F.ren=null;save();render()});
+ if(g){g.m.forEach(i=>delete S.gn[i.id]);if(v)S.gn[g.a]={n:v.slice(0,48),by:'me',sig:g.sig,at:Date.now()}}F.ren=null;save();render()});
 $('groups').addEventListener('keydown',e=>{if(e.key==='Escape'&&F.ren){F.ren=null;render()}});
 $('revopen').onclick=()=>open($('rev').dataset.id);
 $('revnext').onclick=()=>{S.skip=(S.skip||0)+1;save();renderRevive()};
@@ -456,7 +536,7 @@ function close(){if(!cur)return;const c=cur,changed=c._t0!==c.text;delete c._t0;
  render()}
 $('et').oninput=e=>{cur.text=e.target.value;cur.updated=Date.now();delete cur.sample;save()};
 $('et').onblur=()=>cur&&edSide();
-$('edRel').onclick=e=>{const x=e.target.closest('[data-no]');if(x){(cur.no=cur.no||[]).push(x.dataset.no);save();edSide();toast(t('unlinked'));return}const g=e.target.closest('[data-open]');if(g){const id=g.dataset.open;close();open(id)}};
+$('edRel').onclick=e=>{const x=e.target.closest('[data-no]');if(x){(cur.no=cur.no||[]).push(x.dataset.no);cur.mt=Date.now();save();edSide();toast(t('unlinked'));return}const g=e.target.closest('[data-open]');if(g){const id=g.dataset.open;close();open(id)}};
 $('edClose').onclick=close;
 $('ov').onclick=e=>{if(e.target===$('ov'))close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
@@ -508,6 +588,7 @@ $('bFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(merge)};
 
 if(!canStore)$('warn').style.display='block';
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+if(hasSession()||/access_token|type=recovery|error_description/.test(location.hash))sb().catch(()=>{});
 applyLang();render();if(S.ai&&S.aiModel===MODEL)aiLoad(false);else titleSoon(1500);
 }
 </script>
