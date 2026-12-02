@@ -175,7 +175,6 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
   <div class="rng"><span data-i="thrLo"></span><span data-i="thrHi"></span></div>
   <h3 data-i="keyH"></h3>
   <p class="note" data-i="keyP"></p>
-  <div class="row"><input type="password" id="key" autocomplete="off" placeholder="sk-ant-…" style="flex:1 1 220px" dir="ltr"><button id="keySave" data-i="save"></button><button id="keyDel" data-i="remove"></button></div>
   <p class="note" id="keyStat"></p>
   <div class="row"><button id="retitle" data-i="retitle"></button></div>
  </details>
@@ -201,7 +200,6 @@ input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 {
 const KEY='bothoor.v1',VKEY='bothoor.vec2',AKEY='bothoor.key',DAY=864e5;
 const MODEL='onnx-community/embeddinggemma-300m-ONNX',PRE='task: sentence similarity | query: ',OLD_MODEL='paraphrase-multilingual',LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',QS=320;
-const CLAUDE_MODEL='claude-haiku-5-5';
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const ico=n=>`<svg aria-hidden="true"><use href="#s${n}"/></svg>`;
@@ -222,8 +220,8 @@ byMe:'اسم اخترته أنت',byAi:'عنوان من Claude',byKw:'عنوان
 empty0:'حوضك فاضي. اكتب أول فكرة فوق، حتى لو كانت نصف فكرة.',emptyF:'ما في أفكار تطابق هذا الفلتر.',
 sampleNote:'الأفكار الحالية أمثلة للتجربة.',clearSample:'امسح الأمثلة',
 aiSet:'الفهم الذكي والعناوين',thrL:'حساسية التجميع',thrLo:'يجمّع أكثر',thrHi:'الأقرب بس',
-keyH:'Claude: عناوين وخطط (اختياري، يحتاج نت)',keyP:'حط مفتاح API من console.anthropic.com. لما يكون فيه نت، نصوص أفكار كل مجموعة تنرسل لـ Claude عشان يكتب لها عنوان، ولما تكبر المجموعة يحوّلها لخطة خطوات تقدر تطبّقها. النتيجة تضل محفوظة عندك. المفتاح يتحفظ على هذا الجهاز بس، وما يدخل في النسخة الاحتياطية.',
-keyNone:'ما فيه مفتاح، فالعناوين من كلمات أفكارك.',keySet:'المفتاح محفوظ.',keyBad:'المفتاح غير صحيح أو انتهى. تأكد منه.',keyErr:'ما قدرت أوصل لـ Claude: ',keyOk:n=>`تمام، Claude سمّى ${n} مجموعة.`,keyNothing:'كل المجموعات لها عناوين.',offline:'ما في نت الحين، بيسمّيها لما يرجع النت.',retitle:'أعد تسمية المجموعات',
+keyH:'عناوين وخطط من Claude',keyP:'تشتغل لما تكون مسجّل دخول وفيه نت، بدون أي مفتاح. نصوص أفكار المجموعة تنرسل لـ Claude عشان يكتب العنوان أو الخطة، والنتيجة تنحفظ في حسابك. لكل حساب حد استخدام يومي.',
+keyNone:'سجّل دخول عشان تشتغل العناوين والخطط من Claude.',limitHit:n=>`وصلت حد اليوم (${n}). يرجع بكرة.`,srvNoKey:'خدمة Claude مو مفعّلة على الخادم للحين.',keySet:'المفتاح محفوظ.',keyBad:'المفتاح غير صحيح أو انتهى. تأكد منه.',keyErr:'ما قدرت أوصل لـ Claude: ',keyOk:n=>`تمام، Claude سمّى ${n} مجموعة.`,keyNothing:'كل المجموعات لها عناوين.',offline:'ما في نت الحين، بيسمّيها لما يرجع النت.',retitle:'أعد تسمية المجموعات',
 bk:'نسخة احتياطية ونقل',bkNote:'أفكارك محفوظة على هذا الجهاز فقط. خذ نسخة كل فترة.',bCopy:'نسخ الكل',bDown:'تنزيل ملف',bFile:'استيراد ملف',bPaste:'أو الصق نسخة احتياطية هنا',bImport:'استيراد من النص',
 done:'تم',stage:'المرحلة',relH:'أفكار قريبة منها',relNone:'ما لقيت فكرة قريبة منها للحين.',unlink:'فك الارتباط',del:'حذف الفكرة',undo:'تراجع',
 inGroup:n=>`في مجموعة: ${n}`,alone:'فكرة لحالها للحين',
@@ -231,7 +229,7 @@ joined:n=>`انزرعت وانضافت لـ «${n}».`,newSeed:'انزرعت. ب
 stageNow:s=>`صارت: ${s}`,deleted:'انحذفت الفكرة',unlinked:'فكّيت الارتباط',copied:'انسخت كل الأفكار',selectCopy:'حدد النص في المربع وانسخه',noDl:'التنزيل غير متاح هنا، استخدم النسخ',imported:n=>`انضافت ${n} فكرة`,badImport:'النص ما هو نسخة احتياطية صحيحة',
 dated:(a,b)=>`انزرعت ${a} · آخر تعديل ${b}`,today:'اليوم',yest:'أمس',daysAgo:d=>`قبل ${d} يوم`,
 mapNone:'ازرع أفكار أول، وبتظهر هنا.',mapMsg:'كل دائرة فكرة ولونها مجموعتها، والخطوط تربط الأفكار القريبة في المعنى.',mapNoEdge:'لما تتقارب أفكارك في المعنى، بتظهر الخطوط هنا.',
-stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',acct:'الحساب والمزامنة',acctOff:'غير مسجّل',acctOn:'مسجّل',acctP:'سجّل دخول عشان تنحفظ أفكارك أونلاين وتلقاها في أي جهاز. التطبيق يضل يشتغل بدون نت، والمزامنة تصير لما يكون فيه نت.',email:'الإيميل',pass:'كلمة المرور',signIn:'دخول',signUp:'حساب جديد',forgot:'نسيت كلمة المرور؟',signOut:'خروج',syncNow:'زامن الحين',newPass:'كلمة مرور جديدة',savePass:'احفظها',signedAs:e=>`مسجّل باسم ${e}`,lastSync:x=>`آخر مزامنة: ${x}`,neverSync:'ما تمت مزامنة للحين.',syncing:'أزامن…',offlineSync:'ما في نت الحين، بزامن لما يرجع.',syncErr:'تعذّرت المزامنة: ',needCreds:'اكتب الإيميل وكلمة المرور.',needEmail:'اكتب إيميلك أول.',badLogin:'الإيميل أو كلمة المرور غلط.',confirmFirst:'أكّد إيميلك أول من الرسالة اللي وصلتك.',checkEmail:'وصلتك رسالة على الإيميل. افتح الرابط اللي فيها عشان تأكد حسابك.',resetSent:'أرسلت لك رابط لتغيير كلمة المرور على إيميلك.',recoverP:'اكتب كلمة مرور جديدة لحسابك.',passChanged:'تغيّرت كلمة المرور، وأنت مسجّل دخول.',passShort:'كلمة المرور لازم تكون ٨ أحرف أو أكثر.',loadFail:'ما قدرت أحمّل نظام الحساب، تأكد من النت.',justNow:'الحين',minsAgo:n=>`قبل ${n} دقيقة`,hoursAgo:n=>`قبل ${n} ساعة`,signedOut:'سجّلت خروج. أفكارك تضل على هذا الجهاز.',makePlan:'حوّلها لخطة',planBusy:'Claude يقرأ أفكار المجموعة ويجهّز الخطة…',planNeedKey:'الخطط تحتاج مفتاح Claude من الإعدادات تحت.',needKey:'حط مفتاح Claude هنا أول عشان أقدر أسوي الخطط والعناوين.',goal:'الهدف',nextStep:'ابدأ اليوم بـ:',doneOf:(a,b)=>`أنجزت ${a} من ${b}`,allDone:'أنجزت كل الخطوات، فكرتك صارت واقع.',planStale:'انضافت أفكار جديدة بعد الخطة.',updatePlan:'حدّث الخطة',notYet:'الصورة ما اكتملت للحين',askH:'أسئلة تساعدك تكمّل الفكرة. اضغط على سؤال وجاوبه كفكرة جديدة:',tryAgain:'حاول مرة ثانية',planErr:'ما قدرت أسوي الخطة: ',
+stageTip:s=>`المرحلة: ${s}، اضغط للتقدّم`,langBtn:'EN',locale:'ar-OM',acct:'الحساب والمزامنة',acctOff:'غير مسجّل',acctOn:'مسجّل',acctP:'سجّل دخول عشان تنحفظ أفكارك أونلاين وتلقاها في أي جهاز. التطبيق يضل يشتغل بدون نت، والمزامنة تصير لما يكون فيه نت.',email:'الإيميل',pass:'كلمة المرور',signIn:'دخول',signUp:'حساب جديد',forgot:'نسيت كلمة المرور؟',signOut:'خروج',syncNow:'زامن الحين',newPass:'كلمة مرور جديدة',savePass:'احفظها',signedAs:e=>`مسجّل باسم ${e}`,lastSync:x=>`آخر مزامنة: ${x}`,neverSync:'ما تمت مزامنة للحين.',syncing:'أزامن…',offlineSync:'ما في نت الحين، بزامن لما يرجع.',syncErr:'تعذّرت المزامنة: ',needCreds:'اكتب الإيميل وكلمة المرور.',needEmail:'اكتب إيميلك أول.',badLogin:'الإيميل أو كلمة المرور غلط.',confirmFirst:'أكّد إيميلك أول من الرسالة اللي وصلتك.',checkEmail:'وصلتك رسالة على الإيميل. افتح الرابط اللي فيها عشان تأكد حسابك.',resetSent:'أرسلت لك رابط لتغيير كلمة المرور على إيميلك.',recoverP:'اكتب كلمة مرور جديدة لحسابك.',passChanged:'تغيّرت كلمة المرور، وأنت مسجّل دخول.',passShort:'كلمة المرور لازم تكون ٨ أحرف أو أكثر.',loadFail:'ما قدرت أحمّل نظام الحساب، تأكد من النت.',justNow:'الحين',minsAgo:n=>`قبل ${n} دقيقة`,hoursAgo:n=>`قبل ${n} ساعة`,signedOut:'سجّلت خروج. أفكارك تضل على هذا الجهاز.',makePlan:'حوّلها لخطة',planBusy:'Claude يقرأ أفكار المجموعة ويجهّز الخطة…',planNeedKey:'الخطط تشتغل لما تسجّل دخول.',needKey:'حط مفتاح Claude هنا أول عشان أقدر أسوي الخطط والعناوين.',goal:'الهدف',nextStep:'ابدأ اليوم بـ:',doneOf:(a,b)=>`أنجزت ${a} من ${b}`,allDone:'أنجزت كل الخطوات، فكرتك صارت واقع.',planStale:'انضافت أفكار جديدة بعد الخطة.',updatePlan:'حدّث الخطة',notYet:'الصورة ما اكتملت للحين',askH:'أسئلة تساعدك تكمّل الفكرة. اضغط على سؤال وجاوبه كفكرة جديدة:',tryAgain:'حاول مرة ثانية',planErr:'ما قدرت أسوي الخطة: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']},
 en:{app:'Bothoor',sub:'Write whatever comes to mind. We’ll sort it out.',capPh:'Write your idea… in English or عربي',plant:'Plant it',hint0:'Saved on this device only',
 warn:'Storage is unavailable in this window, so your ideas won’t survive closing it. Copy a backup below.',
@@ -245,8 +243,8 @@ byMe:'Named by you',byAi:'Title by Claude',byKw:'Title from your words',titling:
 empty0:'Your bed is empty. Write your first idea above, even half of one.',emptyF:'No ideas match this filter.',
 sampleNote:'These are sample ideas.',clearSample:'Clear samples',
 aiSet:'Smart understanding & titles',thrL:'Grouping sensitivity',thrLo:'Group more',thrHi:'Closest only',
-keyH:'Claude: titles & plans (optional, needs internet)',keyP:'Paste an API key from console.anthropic.com. When you’re online, the text of each group’s ideas is sent to Claude to write a title, and once a group grows, to turn it into a step-by-step plan you can act on. Results are kept on your device. The key stays on this device only and is not included in backups.',
-keyNone:'No key, so titles come from your own words.',keySet:'Key saved.',keyBad:'The key is wrong or expired. Check it.',keyErr:'Couldn’t reach Claude: ',keyOk:n=>`Done — Claude named ${n} groups.`,keyNothing:'Every group already has a title.',offline:'You’re offline; titles will come when you’re back online.',retitle:'Rename groups again',
+keyH:'Titles & plans by Claude',keyP:'They work when you’re signed in and online — no key needed. The text of a group’s ideas is sent to Claude to write its title or plan, and the result is saved to your account. Each account has a daily limit.',
+keyNone:'Sign in to get titles and plans from Claude.',limitHit:n=>`Daily limit reached (${n}). It resets tomorrow.`,srvNoKey:'Claude isn’t switched on on the server yet.',keySet:'Key saved.',keyBad:'The key is wrong or expired. Check it.',keyErr:'Couldn’t reach Claude: ',keyOk:n=>`Done — Claude named ${n} groups.`,keyNothing:'Every group already has a title.',offline:'You’re offline; titles will come when you’re back online.',retitle:'Rename groups again',
 bk:'Backup & transfer',bkNote:'Your ideas live on this device only. Take a backup now and then.',bCopy:'Copy all',bDown:'Download file',bFile:'Import file',bPaste:'Or paste a backup here',bImport:'Import from text',
 done:'Done',stage:'Stage',relH:'Close to this idea',relNone:'Nothing close to it yet.',unlink:'Unlink',del:'Delete idea',undo:'Undo',
 inGroup:n=>`In group: ${n}`,alone:'On its own for now',
@@ -254,7 +252,7 @@ joined:n=>`Planted and added to “${n}”.`,newSeed:'Planted. It’ll join a gr
 stageNow:s=>`Now: ${s}`,deleted:'Idea deleted',unlinked:'Unlinked',copied:'Copied all ideas',selectCopy:'Select the text in the box and copy it',noDl:'Downloads aren’t available here; use Copy',imported:n=>`Added ${n} ideas`,badImport:'That text isn’t a valid backup',
 dated:(a,b)=>`Planted ${a} · edited ${b}`,today:'today',yest:'yesterday',daysAgo:d=>`${d} days ago`,
 mapNone:'Plant some ideas first and they’ll show here.',mapMsg:'Each dot is an idea, coloured by its group; lines join ideas close in meaning.',mapNoEdge:'When your ideas get close in meaning, lines will appear here.',
-stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',acct:'Account & sync',acctOff:'signed out',acctOn:'signed in',acctP:'Sign in so your ideas are saved online and show up on any device. The app keeps working offline; syncing happens whenever you’re online.',email:'Email',pass:'Password',signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',signOut:'Sign out',syncNow:'Sync now',newPass:'New password',savePass:'Save it',signedAs:e=>`Signed in as ${e}`,lastSync:x=>`Last sync: ${x}`,neverSync:'Not synced yet.',syncing:'Syncing…',offlineSync:'You’re offline; I’ll sync when you’re back.',syncErr:'Sync failed: ',needCreds:'Enter your email and password.',needEmail:'Enter your email first.',badLogin:'Wrong email or password.',confirmFirst:'Confirm your email first using the message we sent you.',checkEmail:'We sent you an email. Open the link in it to confirm your account.',resetSent:'We emailed you a link to reset your password.',recoverP:'Type a new password for your account.',passChanged:'Password changed, and you’re signed in.',passShort:'Password must be at least 8 characters.',loadFail:'Couldn’t load the account system; check your connection.',justNow:'just now',minsAgo:n=>`${n} min ago`,hoursAgo:n=>`${n} h ago`,signedOut:'Signed out. Your ideas stay on this device.',makePlan:'Turn into a plan',planBusy:'Claude is reading this group and drafting a plan…',planNeedKey:'Plans need a Claude key in settings below.',needKey:'Add a Claude key here first so I can make plans and titles.',goal:'Goal',nextStep:'Start today with:',doneOf:(a,b)=>`${a} of ${b} done`,allDone:'Every step done — your idea is real now.',planStale:'New ideas joined after this plan.',updatePlan:'Update plan',notYet:'The picture isn’t complete yet',askH:'Questions to help you finish the idea. Tap one and answer it as a new idea:',tryAgain:'Try again',planErr:'Couldn’t make the plan: ',
+stageTip:s=>`Stage: ${s}, tap to advance`,langBtn:'ع',locale:'en-GB',acct:'Account & sync',acctOff:'signed out',acctOn:'signed in',acctP:'Sign in so your ideas are saved online and show up on any device. The app keeps working offline; syncing happens whenever you’re online.',email:'Email',pass:'Password',signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',signOut:'Sign out',syncNow:'Sync now',newPass:'New password',savePass:'Save it',signedAs:e=>`Signed in as ${e}`,lastSync:x=>`Last sync: ${x}`,neverSync:'Not synced yet.',syncing:'Syncing…',offlineSync:'You’re offline; I’ll sync when you’re back.',syncErr:'Sync failed: ',needCreds:'Enter your email and password.',needEmail:'Enter your email first.',badLogin:'Wrong email or password.',confirmFirst:'Confirm your email first using the message we sent you.',checkEmail:'We sent you an email. Open the link in it to confirm your account.',resetSent:'We emailed you a link to reset your password.',recoverP:'Type a new password for your account.',passChanged:'Password changed, and you’re signed in.',passShort:'Password must be at least 8 characters.',loadFail:'Couldn’t load the account system; check your connection.',justNow:'just now',minsAgo:n=>`${n} min ago`,hoursAgo:n=>`${n} h ago`,signedOut:'Signed out. Your ideas stay on this device.',makePlan:'Turn into a plan',planBusy:'Claude is reading this group and drafting a plan…',planNeedKey:'Plans work once you sign in.',needKey:'Add a Claude key here first so I can make plans and titles.',goal:'Goal',nextStep:'Start today with:',doneOf:(a,b)=>`${a} of ${b} done`,allDone:'Every step done — your idea is real now.',planStale:'New ideas joined after this plan.',updatePlan:'Update plan',notYet:'The picture isn’t complete yet',askH:'Questions to help you finish the idea. Tap one and answer it as a new idea:',tryAgain:'Try again',planErr:'Couldn’t make the plan: ',
 samples:['أفكر أستثمر جزء من راتبي كل شهر','سمعت إن أسهم البنوك في سوق مسقط زينة، لازم أقرأ عنها','Learn Python 20 minutes a day to automate my reports']}};
 
 /* ---------- الحالة ---------- */
@@ -342,49 +340,42 @@ function kwTitle(g){const cnt=new Map(),f=idf();
  const top=[...cnt.entries()].map(([s,c])=>[c.w,c.n*f('w:'+s)*(c.n>1?1.6:1)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
  return top.join(' · ')||snip(g.m[0],30)}
 function gname(g){const e=entry(g);return e?e.n:kwTitle(g)}
-function gsrc(g){const e=entry(g);return e?(e.by==='me'?t('byMe'):e.sig===g.sig?t('byAi'):t('byAi')):(TT.busy&&apiKey()?t('titling'):t('byKw'))}
+function gsrc(g){const e=entry(g);return e?(e.by==='me'?t('byMe'):t('byAi')):(TT.busy?t('titling'):t('byKw'))}
 
 /* ---------- عناوين من Claude ---------- */
-const apiKey=()=>{try{return localStorage.getItem(AKEY)||''}catch(e){return''}};
+const apiKey=()=>!!(SY.user);
+try{localStorage.removeItem(AKEY)}catch(e){}
+async function callFn(body){const c=await sb();const{data,error}=await c.functions.invoke('claude',{body});
+ if(error){let st=0,j={};try{st=error.context.status;j=await error.context.json()}catch(e){}throw{st,code:j.error,limit:j.limit,m:j.detail||error.message}}return data}
+const fnErr=e=>e&&e.st===429?t('limitHit',e.limit||''):e&&e.code==='no_key'?t('srvNoKey'):e&&e.st===401?t('keyNone'):t('keyErr')+(e&&e.st?e.st+' ':'')+String(e&&(e.m||e.message)||'').slice(0,120);
 const TT={busy:false,timer:0};
 function titleSoon(ms=2500){clearTimeout(TT.timer);TT.timer=setTimeout(()=>titleGroups(false),ms)}
 function needTitle(g,force){const e=entry(g);if(e&&e.by==='me')return false;return force||!e||e.sig!==g.sig}
-async function titleGroups(force){const k=apiKey();if(!k||TT.busy)return;
+async function titleGroups(force){if(!apiKey()||TT.busy)return;
  if(!navigator.onLine){$('keyStat').textContent=t('offline');return}
  const todo=groups().filter(g=>g.m.length>1&&needTitle(g,force)).slice(0,15);
  if(!todo.length){if(force)$('keyStat').textContent=t('keyNothing');planSoon();return}
  TT.busy=true;render();
- try{const body=todo.map((g,n)=>`Group ${n+1}:\n`+g.m.slice(-12).map(i=>'- '+i.text.replace(/\s+/g,' ').slice(0,220)).join('\n')).join('\n\n');
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-   body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:600,system:'You title groups of short personal notes (ideas). For each group, write one short, specific title of 2 to 5 words that captures what its notes have in common. Write each title in the language most of that group\'s notes use: Arabic (clear, simple, Gulf-friendly) or English. No quotes, emojis or trailing punctuation. Reply with JSON only, exactly {"titles":["...", "..."]}, one title per group, in order.',messages:[{role:'user',content:body}]})});
-  if(!r.ok){let m='';try{const d=await r.json();m=d.error&&d.error.message||''}catch(e){}throw{st:r.status,m}}
-  const d=await r.json(),txt=(d.content||[]).map(c=>c.text||'').join(''),j=JSON.parse((txt.match(/\{[\s\S]*\}/)||['{}'])[0]),arr=Array.isArray(j.titles)?j.titles:[];
+ try{const j=await callFn({task:'title',groups:todo.map(g=>g.m.slice(-12).map(i=>i.text))}),arr=Array.isArray(j.titles)?j.titles:[];
   let n=0;todo.forEach((g,x)=>{const ti=String(arr[x]||'').replace(/["“”«»]/g,'').trim().slice(0,48);if(!ti)return;g.m.forEach(i=>{if(S.gn[i.id]&&S.gn[i.id].by!=='me')delete S.gn[i.id]});S.gn[g.a]={n:ti,by:'ai',sig:g.sig,at:Date.now()};n++});
   $('keyStat').textContent=t('keyOk',n);save()
- }catch(e){$('keyStat').textContent=e&&e.st===401?t('keyBad'):t('keyErr')+(e&&e.st?e.st+' ':'')+String(e&&(e.m||e.message)||'').slice(0,120)}
+ }catch(e){$('keyStat').textContent=fnErr(e)}
  TT.busy=false;render();planSoon()}
 addEventListener('online',()=>titleSoon(500));
 
 
 /* ---------- الخطط من Claude ---------- */
-const PLAN_MODEL='claude-sonnet-5-5';
 S.plans=S.plans||{};
 const P={busy:null,err:{},auto:0,timer:0};
 function planOf(g){if(S.plans[g.a])return S.plans[g.a];for(const i of g.m)if(S.plans[i.id])return S.plans[i.id];return null}
-async function callClaude(model,system,user,max){const k=apiKey();
- const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:max,system,messages:[{role:'user',content:user}]})});
- if(!r.ok){let m='';try{const d=await r.json();m=d.error&&d.error.message||''}catch(e){}throw{st:r.status,m}}
- const d=await r.json(),txt=(d.content||[]).map(c=>c.text||'').join('');return JSON.parse((txt.match(/\{[\s\S]*\}/)||['{}'])[0])}
-const PLAN_SYS='You help a person turn a cluster of their own loose ideas into something they can actually achieve. The notes were written over time, in Gulf Arabic dialect, Arabic or English. First decide whether, together, they express a goal clear enough to plan. Reply with JSON only: {"ready":true|false,"goal":"the goal in one short sentence, in the person\'s own framing","next":"the very first small action they can do today","steps":[{"t":"short action title","d":"one or two sentences on how to do it"}],"ask":["question","..."]}. If ready is true: 4 to 7 concrete, ordered, realistic steps, with rough timing where useful, building on what the notes already say; ask may hold up to 2 optional questions. If ready is false: give your best guess at the goal, steps can be empty, and ask holds 2 or 3 short questions whose answers would make the goal plannable. Write everything in the language most of the notes use (for Arabic: clear, simple, Gulf-friendly). Do not invent facts about the person. Where a money, health or legal decision depends on their specifics, include a step to check with a qualified professional.';
 async function makePlan(a,auto){const g=groups().find(x=>x.a===a||x.m.some(i=>i.id===a));if(!g)return;
- if(!apiKey()){$('aiSet').open=true;$('keyStat').textContent=t('needKey');$('key').scrollIntoView({block:'center'});return}
+ if(!apiKey()){openAcct();return}
  if(P.busy)return;P.busy=g.a;delete P.err[g.a];render();
- try{const now=Date.now(),body=`Group title: ${gname(g)}\nNotes (oldest first):\n`+g.m.slice(-20).map(i=>`- (${Math.max(0,Math.round((now-i.created)/DAY))} days ago) ${i.text.replace(/\s+/g,' ').slice(0,500)}`).join('\n');
-  const j=await callClaude(PLAN_MODEL,PLAN_SYS,body,1600),old=planOf(g),was=new Set(old&&old.steps?old.steps.filter(x=>x.done).map(x=>x.t):[]);
+ try{const now=Date.now(),j=await callFn({task:'plan',title:gname(g),notes:g.m.slice(-20).map(i=>({days:Math.round((now-i.created)/DAY),text:i.text}))}),old=planOf(g),was=new Set(old&&old.steps?old.steps.filter(x=>x.done).map(x=>x.t):[]);
   const str=(x,n)=>String(x||'').trim().slice(0,n);
   const p={sig:g.sig,at:now,ready:!!j.ready,goal:str(j.goal,200),next:str(j.next,240),steps:(Array.isArray(j.steps)?j.steps:[]).slice(0,8).map(x=>({t:str(x&&x.t,90),d:str(x&&x.d,300),done:was.has(str(x&&x.t,90))})).filter(x=>x.t),ask:(Array.isArray(j.ask)?j.ask:[]).slice(0,3).map(x=>str(x,160)).filter(Boolean)};
   g.m.forEach(i=>delete S.plans[i.id]);S.plans[g.a]=p;save()
- }catch(e){P.err[g.a]=e&&e.st===401?t('keyBad'):t('planErr')+(e&&e.st?e.st+' ':'')+String(e&&(e.m||e.message)||'').slice(0,120)}
+ }catch(e){P.err[g.a]=e&&(e.st===429||e.code==='no_key'||e.st===401)?fnErr(e):t('planErr')+(e&&e.st?e.st+' ':'')+String(e&&(e.m||e.message)||'').slice(0,120)}
  P.busy=null;render();if(auto)planSoon(4000)}
 function planSoon(ms=3000){clearTimeout(P.timer);P.timer=setTimeout(()=>{if(!apiKey()||!navigator.onLine||P.busy||TT.busy||P.auto>=4)return;
  const g=groups().filter(g=>g.m.length>=3).sort((a,b)=>b.last-a.last).find(g=>{const p=planOf(g);return !P.err[g.a]&&(!p||(!p.ready&&p.sig!==g.sig))});
@@ -392,7 +383,7 @@ function planSoon(ms=3000){clearTimeout(P.timer);P.timer=setTimeout(()=>{if(!api
 function planHTML(g){const p=planOf(g);
  if(P.busy===g.a)return`<div class="plan muted">${t('planBusy')}</div>`;
  const err=P.err[g.a]?`<p class="note" style="color:#c0392b">${esc(P.err[g.a])}</p>`:'';
- if(!p)return`<div class="pbar"><button class="pri" data-plan="${g.a}">${t('makePlan')}</button>${!apiKey()?`<span class="note">${t('planNeedKey')} <button class="lk" data-keyset="1">${t('save')}</button></span>`:''}</div>${err}`;
+ if(!p)return`<div class="pbar"><button class="pri" data-plan="${g.a}">${t('makePlan')}</button>${!apiKey()?`<span class="note">${t('planNeedKey')} <button class="lk" data-keyset="1">${t('signIn')}</button></span>`:''}</div>${err}`;
  const stale=p.sig!==g.sig?`<span class="note">${t('planStale')}</span>`:'';
  const ask=p.ask&&p.ask.length?`<p class="note">${t('askH')}</p><ul class="ask">${p.ask.map(q=>`<li><button data-ask="${esc(q)}" dir="auto">${esc(q)}</button></li>`).join('')}</ul>`:'';
  if(!p.ready)return`<div class="plan"><p class="pk">${t('notYet')}</p><p class="goal" dir="auto">${esc(p.goal)}</p>${ask}<div class="row">${stale}<button data-plan="${g.a}">${t('updatePlan')}</button></div>${err}</div>`;
@@ -407,7 +398,7 @@ S.sync=S.sync||{at:EPOCH,h:{}};
 const SY={sb:null,user:null,busy:false,again:false,timer:0,msg:'',recovery:false,loading:null};
 function sb(){if(SY.sb)return Promise.resolve(SY.sb);if(SY.loading)return SY.loading;
  SY.loading=import(SB_LIB).then(m=>{const c=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
-  c.auth.onAuthStateChange((ev,ses)=>{SY.user=ses&&ses.user||null;if(ev==='PASSWORD_RECOVERY'){SY.recovery=true;$('acct').open=true}acctUI();if(SY.user&&ev!=='SIGNED_OUT')syncSoon(400)});
+  c.auth.onAuthStateChange((ev,ses)=>{SY.user=ses&&ses.user||null;keyUI();if(SY.user)titleSoon(2500);if(ev==='PASSWORD_RECOVERY'){SY.recovery=true;$('acct').open=true}acctUI();if(SY.user&&ev!=='SIGNED_OUT')syncSoon(400)});
   SY.sb=c;return c}).catch(e=>{SY.loading=null;throw e});return SY.loading}
 const hasSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
 const ideaData=i=>{const{_v,_t0,sample,...d}=i;return d};
@@ -467,7 +458,8 @@ function ago(ts){const d=Math.floor((Date.now()-ts)/DAY);if(d<1)return t('today'
 function applyLang(){const ar=S.lang==='ar';document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';document.title=t('app');
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
  $('langBtn').textContent=t('langBtn');acctUI();if(!$('caphint').dataset.k)$('caphint').textContent=t('hint0');keyUI();aiUI()}
-function keyUI(){$('keyStat').textContent=apiKey()?t('keySet'):t('keyNone');$('key').value='';$('keyDel').hidden=!apiKey()}
+function keyUI(){$('keyStat').textContent=apiKey()?'':t('keyNone')}
+function openAcct(){$('acct').open=true;$('acct').scrollIntoView({block:'start',behavior:'smooth'});if(!SY.sb)sb().then(()=>acctUI()).catch(()=>{})}
 const okF=i=>{const q=F.q.trim();return(!q||i.text.toLowerCase().includes(q.toLowerCase())||(F.qv&&vec(i)&&dot(F.qv,vec(i))>=S.thr-.1))};
 const score=i=>{const q=F.q.trim();return !q?0:(i.text.toLowerCase().includes(q.toLowerCase())?2:0)+(F.qv&&vec(i)?dot(F.qv,vec(i)):0)};
 function card(i){const g=groupOf(i),gc=g&&g.m.length>1?g.col:'';return`<article class="card" data-id="${i.id}"><div class="tx" dir="auto">${esc(i.text)}</div><div class="meta">${F.view!=='groups'&&gc?`<span class="dot" style="--c:${gc}" dir="auto">${esc(gname(g))}</span>`:''}<span>${ago(i.created)}</span></div></article>`}
@@ -512,7 +504,7 @@ $('vG').onclick=()=>{F.view='groups';render()};$('vA').onclick=()=>{F.view='list
 $('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';delete $('caphint').dataset.k;save();applyLang();render()};
 function listClick(e){const pb=e.target.closest('[data-plan]');if(pb){makePlan(pb.dataset.plan);return}
  const ak=e.target.closest('[data-ask]');if(ak){cap.value=ak.dataset.ask+'\n';cap.dispatchEvent(new Event('input'));scrollTo({top:0,behavior:'smooth'});cap.focus();cap.setSelectionRange(cap.value.length,cap.value.length);return}
- const ks=e.target.closest('[data-keyset]');if(ks){$('aiSet').open=true;$('keyStat').textContent=t('needKey');$('key').scrollIntoView({block:'center'});$('key').focus();return}
+ const ks=e.target.closest('[data-keyset]');if(ks){openAcct();return}
  if(e.target.closest('.plan'))return;
  const rn=e.target.closest('[data-ren]');if(rn){F.ren=rn.dataset.ren;render();return}
  const c=e.target.closest('.card');if(c)open(c.dataset.id)}
@@ -569,9 +561,7 @@ svg.onclick=e=>{const g=e.target.closest('[data-id]');if(g)open(g.dataset.id)};
 /* ---------- الإعدادات ---------- */
 $('aicGo').onclick=()=>aiLoad(true);
 $('thr').value=S.thr;$('thr').oninput=e=>{S.thr=+e.target.value;save();render()};$('thr').onchange=()=>titleSoon();
-$('keySave').onclick=()=>{const v=$('key').value.trim();if(!v)return;try{localStorage.setItem(AKEY,v)}catch(e){}keyUI();titleGroups(false)};
-$('keyDel').onclick=()=>{try{localStorage.removeItem(AKEY)}catch(e){}keyUI()};
-$('retitle').onclick=()=>{if(!apiKey()){$('keyStat').textContent=t('keyNone');return}titleGroups(true)};
+$('retitle').onclick=()=>{if(!apiKey()){openAcct();return}titleGroups(true)};
 
 /* ---------- النسخ الاحتياطي ---------- */
 const dump=()=>JSON.stringify({app:'bothoor',v:3,at:new Date().toISOString(),ideas:S.ideas.map(({_v,_t0,at,topic,stage,...r})=>r),names:S.gn,plans:S.plans});
