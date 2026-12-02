@@ -86,7 +86,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
 .rel{display:flex;gap:6px;flex-wrap:wrap}.rel span{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .rel span button{min-height:38px;border:0;background:none;margin:0;padding:0 10px}.rel .x{color:var(--mute);font-size:18px}
 .aic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:18px}
-.aic h2{font-size:17px;margin:0 0 6px}.aic p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.aic h2{font-size:17px;margin:0 0 6px}.aic p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px;color:var(--mute);font-size:15px}
 .prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
 input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
 .rng{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
@@ -235,7 +235,7 @@ try{const o=JSON.parse(localStorage.getItem(VKEY)||'{}');for(const id in o){cons
 let tV;function saveV(){clearTimeout(tV);tV=setTimeout(()=>{try{const live=new Set(S.ideas.map(i=>i.id)),o={};V.forEach((x,id)=>{if(!live.has(id))return;let s='';for(const f of x.v)s+=String.fromCharCode(Math.max(-127,Math.min(127,Math.round(f*QS)))&255);o[id]=[btoa(s),x.h]});localStorage.setItem(VKEY,JSON.stringify(o))}catch(e){}},400)}
 function vec(i){if(i._v)return i._v;const x=V.get(i.id);return x&&x.h===hs(i.text)?x.v:null}
 const dot=(a,b)=>{let s=0;for(let k=0;k<a.length;k++)s+=a[k]*b[k];return s};
-const AI={ready:false,busy:false,ext:null,lab:new Map(),TV:null,err:''};
+const AI={step:'',ready:false,busy:false,ext:null,lab:new Map(),TV:null,err:''};
 async function emb(t){const o=await AI.ext(t.slice(0,800),{pooling:'mean',normalize:true});return unit(Float32Array.from(o.data))}
 function topicVecs(){if(AI.TV)return AI.TV;const m=new Map();TOPICS.forEach(t=>{const l=AI.lab.get(t.k);if(l)m.set(t.k,Float32Array.from(l,x=>x*2))});
  S.ideas.forEach(i=>{const v=vec(i),k=i.topic!==undefined?i.topic:i.at,a=k&&m.get(k);if(v&&a)for(let j=0;j<a.length;j++)a[j]+=v[j]});m.forEach(unit);return AI.TV=m}
@@ -256,12 +256,12 @@ async function backfill(){const todo=S.ideas.filter(i=>!vec(i)).sort((a,b)=>a.cr
  for(const i of todo){aiUI(`أفهم أفكارك… ${++n} من ${todo.length}`);await embedIdea(i)}
  S.ideas.slice().sort((a,b)=>a.created-b.created).forEach(i=>{if(i.at===undefined)classify(i)});saveV();save()}
 async function aiLoad(user){if(AI.busy||AI.ready)return;AI.busy=true;AI.err='';aiUI('أجهّز المحرك…');
- try{if(window.__bothoorMock)AI.ext=window.__bothoorMock;else{const T=await import(LIB);T.env.allowLocalModels=false;const fl={};
-  AI.ext=await T.pipeline('feature-extraction',MODEL,{dtype:'q8',progress_callback:p=>{if(p.status==='progress'&&p.total){fl[p.file]=[p.loaded,p.total];let a=0,b=0;for(const f in fl){a+=fl[f][0];b+=fl[f][1]}aiUI(`أنزّل النموذج… ${Math.round(a/1048576)} من ${Math.round(b/1048576)} ميجا`,a/b)}}})}
+ try{if(window.__bothoorMock)AI.ext=window.__bothoorMock;else{AI.step='تحميل المحرك';const T=await import(LIB);T.env.allowLocalModels=false;try{T.env.backends.onnx.wasm.numThreads=1;T.env.backends.onnx.wasm.proxy=false}catch(e){}AI.step='تنزيل النموذج';const fl={};
+  AI.ext=await T.pipeline('feature-extraction',MODEL,{dtype:'q8',device:'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total){fl[p.file]=[p.loaded,p.total];let a=0,b=0;for(const f in fl){a+=fl[f][0];b+=fl[f][1]}aiUI(`أنزّل النموذج… ${Math.round(a/1048576)} من ${Math.round(b/1048576)} ميجا`,a/b)}}})}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  aiUI('أتعرّف على المواضيع…');for(const t of TOPICS)AI.lab.set(t.k,await emb(t.n+': '+(t.d||t.n)));
+  AI.step='تجربة النموذج';aiUI('أتعرّف على المواضيع…');for(const t of TOPICS)AI.lab.set(t.k,await emb(t.n+': '+(t.d||t.n)));
   AI.ready=true;S.ai=1;save();await backfill();AI.busy=false;render();aiUI();if(user)toast('الفهم الذكي شغّال')
- }catch(e){AI.busy=false;AI.err=navigator.onLine===false?'أول تشغيل يحتاج نت. شغّل النت وجرّب مرة ثانية.':'ما قدرت أشغّل الفهم الذكي هنا، والتطبيق شغّال بالفهم البسيط. جرّب مرة ثانية.';aiUI();console.error(e)}}
+ }catch(e){AI.busy=false;AI.err=navigator.onLine===false?'أول تشغيل يحتاج نت. شغّل النت وجرّب مرة ثانية.':'ما قدرت أشغّل الفهم الذكي هنا، والتطبيق شغّال بالفهم البسيط. صوّر هذي الرسالة لـ Claude:\n['+(AI.step||'بداية')+'] '+String(e&&(e.message||e.name)||e).slice(0,220);aiUI();console.error(e)}}
 function aiUI(msg,frac){const c=$('aic'),busy=AI.busy;c.hidden=AI.ready&&!busy;
  if(!c.hidden){$('aicT').textContent=busy?'أجهّز الفهم الذكي':'فعّل الفهم الذكي';$('aicBar').hidden=!busy;$('aicGo').hidden=busy;
   if(busy){$('aicP').textContent=(msg||'لحظات…')+(S.ai?'':' خلك على النت لين يخلص.');if(frac!==undefined)$('aicBar').firstChild.style.width=Math.round(frac*100)+'%'}
