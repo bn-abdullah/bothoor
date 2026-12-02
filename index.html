@@ -80,6 +80,16 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
 .toast{position:fixed;bottom:max(env(safe-area-inset-bottom),16px);inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:10}
 .toast.on{display:flex}.toast button{background:transparent;color:inherit;border-color:#fff4}
 .warn{background:#fdecea;color:#7a1c12;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px;display:none}
+.tp{display:inline-flex;align-items:center;gap:5px}.tp::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--c)}
+.echo{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.echo button,.rel button.go{min-height:38px;margin:6px 0 0 6px;font-size:14px;border-radius:999px;padding:0 12px}
+.rel{display:flex;gap:6px;flex-wrap:wrap}.rel span{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.rel span button{min-height:38px;border:0;background:none;margin:0;padding:0 10px}.rel .x{color:var(--mute);font-size:18px}
+.aic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:18px}
+.aic h2{font-size:17px;margin:0 0 6px}.aic p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--green);min-height:44px}
+.rng{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .grow{animation:g .5s ease-out}@keyframes g{from{transform:scale(.96);opacity:0}}
 @media(prefers-reduced-motion:reduce){.grow{animation:none}}
 @media(max-width:600px){h1{font-size:30px}.tools{grid-template-columns:minmax(0,1fr)}.seg{justify-self:start}}
@@ -99,11 +109,18 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
  <div class="cap">
   <textarea id="cap" placeholder="فكرة، سؤال، خاطرة…&#10;السطر الأول يصير عنوانها. استخدم #وسم واربط بـ [[اسم فكرة]]"></textarea>
   <div class="row"><span class="hint" id="caphint">تُحفظ على جهازك فقط</span><button class="pri" id="plant">ازرعها</button></div>
+  <div class="echo" id="echo" hidden></div>
  </div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
  <div class="warn" id="warn">التخزين غير متاح في هذه النافذة، فأفكارك لن تبقى بعد الإغلاق. انسخها احتياطياً من الأسفل.</div>
+ <section class="aic" id="aic" hidden>
+  <h2 id="aicT">فعّل الفهم الذكي</h2>
+  <p id="aicP">بذور بيفهم معنى أفكارك، ويصنّفها حسب موضوعها، ويربط الجديد بالقديم تلقائياً، في أي موضوع. كله على جوالك وبدون نت. يحتاج تنزيل حوالي ١٤٠ ميجا مرة وحدة بس.</p>
+  <div class="prog" id="aicBar" hidden><i></i></div>
+  <button class="pri" id="aicGo">فعّله الحين</button>
+ </section>
  <section class="revive" id="rev" hidden>
   <h2>فكرة قديمة تستاهل نظرة ثانية</h2>
   <p id="revtx"></p>
@@ -114,11 +131,20 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
   <input type="search" id="q" placeholder="ابحث في أفكارك" aria-label="بحث">
   <div class="seg"><button id="vList" aria-pressed="true">قائمة</button><button id="vMap" aria-pressed="false">خريطة</button></div>
  </div>
+ <div class="bar" id="topics"></div>
  <div class="bar" id="tags"></div>
  <section id="list"></section>
  <section id="mapv" hidden><div class="fig" id="fig"><svg id="map"></svg><div class="msg" id="mapmsg"></div></div></section>
  <p class="note" id="samplenote" hidden>الأفكار الحالية أمثلة للتجربة. <button class="lk" id="clearSample">امسح الأمثلة</button></p>
 
+ <details id="aiSet"><summary>الفهم الذكي</summary>
+  <p class="note" id="aiStat">غير مفعّل.</p>
+  <label for="thr" class="note">حساسية الربط بين الأفكار</label>
+  <input type="range" id="thr" min="0.3" max="0.7" step="0.05">
+  <div class="rng"><span>يربط أكثر</span><span>يربط الأقرب بس</span></div>
+  <div class="row" style="margin-top:10px"><button id="reclass">أعد تصنيف كل الأفكار</button></div>
+  <p class="note">التصنيفات اللي غيّرتها بيدك ما تتغيّر، والتطبيق يتعلّم منها.</p>
+ </details>
  <details class="bk"><summary>نسخة احتياطية ونقل</summary>
   <p class="note">أفكارك محفوظة على هذا الجهاز فقط. خذ نسخة كل فترة.</p>
   <div class="row"><button id="bCopy">نسخ الكل</button><button id="bDown">تنزيل ملف</button><label><button id="bFileBtn" type="button">استيراد ملف</button><input type="file" id="bFile" accept=".json,application/json" hidden></label></div>
@@ -132,6 +158,9 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
  <h3>المرحلة</h3><div class="bar" id="edStages"></div>
  <textarea id="et"></textarea>
  <div class="row" style="margin-top:8px"><select id="edLink" aria-label="اربط بفكرة"><option value="">+ اربط بفكرة…</option></select></div>
+ <h3>التصنيف</h3><div class="row"><select id="edTopic" aria-label="التصنيف"></select></div>
+ <div class="row" id="edNewRow" hidden style="margin-top:8px"><input type="search" id="edNew" placeholder="اسم الموضوع" style="flex:1"><button id="edNewOk">حفظ</button></div>
+ <h3>مرتبطة تلقائياً من السياق</h3><div id="edRel" class="rel note"></div>
  <h3>أفكار تشير لهذه</h3><div id="edBack" class="note"></div>
  <p class="note" id="edDates"></p>
  <div class="row"><button class="danger" id="edDel">حذف الفكرة</button></div>
@@ -152,28 +181,111 @@ function sample(){const n=Date.now();return[
  {id:uid(),text:'فحص المعدات الأسبوعي\nقائمة ثابتة أمرّ عليها كل خميس، وأصوّر أي ملاحظة. #شغل #روتين',stage:2,created:n-6*DAY,updated:n-6*DAY,sample:1},
  {id:uid(),text:'أتعلم بايثون ٢٠ دقيقة يومياً\nأول هدف: أتمتة جزء من [[تطبيق صغير لمتابعة تصاريح العمل في الموقع]] #تعلم',stage:0,created:n-4*DAY,updated:n-4*DAY,sample:1}]}
 let S=load()||{ideas:sample(),skip:0,draft:''};
-let t0;function save(){clearTimeout(t0);t0=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false;$('warn').style.display='block'}},250)}
-const F={q:'',stage:-1,tag:'',view:'list'};
+let t0;function save(){IDF=null;REL.clear();AI.TV=null;clearTimeout(t0);t0=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false;$('warn').style.display='block'}},250)}
+const F={q:'',stage:-1,tag:'',topic:null,view:'list'};
 const title=i=>(i.text.split('\n')[0]||'').replace(/\[\[|\]\]/g,'').trim()||'بدون عنوان';
 const tagsOf=t=>[...new Set([...t.matchAll(/#([\p{L}\p{N}_]+)/gu)].map(m=>m[1]))];
 const linksOf=t=>[...t.matchAll(/\[\[([^\]\n]+)\]\]/g)].map(m=>m[1].trim());
 const byTitle=n=>S.ideas.find(i=>title(i)===n);
 const backOf=i=>{const t=title(i);return S.ideas.filter(o=>o!==i&&linksOf(o.text).includes(t))};
+/* الدماغ: فهم السياق محلياً بدون نت */
+const norm=s=>s.toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const STOP=new Set('في من على الى عن مع هذا هذه ذلك تلك التي الذي اللي انا انت هو هي نحن هم كان كانت يكون ان او ثم لا ما لم لن قد كل بعض اليوم امس بكره بس شي شيء عشان علشان يعني ابغى ابغي ابي اريد ودي افكر فكره ممكن لازم مثلا وايد كثير شوي جدا حتى لو اذا بعد قبل عند عندي فيه فيها له لها كيف ليش وين متى ايش وش هل اني انه انها مب مو صار يصير ابدا اول'.split(' '));
+function stem(w){for(const p of['وال','بال','فال','كال','لل','ال'])if(w.startsWith(p)&&w.length-p.length>=3){w=w.slice(p.length);break}
+ if(w.length>4&&/^[وف]/.test(w))w=w.slice(1);
+ for(const s of['ات','ون','ين','ها','هم','نا','كم','ه','ي','ت'])if(w.endsWith(s)&&w.length-s.length>=3){w=w.slice(0,-s.length);break}
+ return w}
+const words=t=>norm(t).replace(/#/g,' ').split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>1&&!STOP.has(w)).map(stem).filter(w=>w.length>1&&!STOP.has(w));
+const TOPICS=[
+ ['مال','مال واستثمار','#c8962a','استثمر استثمار سهم اسهم محفظ ادخار ادخر توفير وفر راتب فلوس بورص صندوق ارباح ربح عقار ذهب ميزاني مصروف قرض بنك تداول كريبتو بيتكوين دخل ريال','الاستثمار والأسهم والادخار والراتب والفلوس والميزانية والمصاريف والعقار والذهب. أبغى أستثمر وأوفّر وأشتري أسهم'],
+ ['شغل','شغل ووظيفة','#2f6db0','شغل دوام سلامه تصريح معدات مقاول تقرير مدير اجتماع فحص اسفلت استشاري مهندس hse حادث مخاطر وظيف','الشغل والدوام والوظيفة والموقع والمدير والتقارير والسلامة المهنية والمقاول والاجتماعات والبحث عن وظيفة'],
+ ['تعلم','تعلم ودراسة','#7a4fb0','تعلم دوره كورس قراءه اقرا برمج بايثون مهار شهاد لغه انجليزي يوديمي udemy درس دراس','التعلم والدراسة والدورات والكورسات والبرمجة واللغات والشهادات وتطوير المهارات'],
+ ['صحة','صحة ورياضة','#2a9a6a','رياض نادي جيم تمرين مشي نوم صحه وزن ركض دايت بروتين','الصحة والرياضة والجيم والتمارين والمشي والنوم والوزن والأكل الصحي'],
+ ['ناس','أهل وناس','#c0507a','اهل عائله ابوي امي اخت اخو اخوي صديق ربع زواج عرس','الأهل والعائلة والأصدقاء والعلاقات والزواج والإخوان والأم والأب'],
+ ['مشروع','مشاريع وبزنس','#d06a2a','مشروع تجار بزنس منتج متجر عملاء زبون بيع','مشروع تجاري وفكرة بزنس ومنتج ومتجر وعملاء وبيع وخدمة'],
+ ['سفر','سفر وطلعات','#1d8fa0','سفر رحله طلعه تذكر فندق بحر جبل كشته','السفر والرحلات والطلعات والكشتات والبحر والجبل والفنادق والتذاكر'],
+ ['تقنية','تقنية وذكاء اصطناعي','#3b5bdb','تقني ذكاء اصطناعي ai جوال ايفون كمبيوتر لابتوب برنامج موقع انترنت كلود claude جيت github','التقنية والذكاء الاصطناعي والجوال والكمبيوتر والتطبيقات والبرامج والإنترنت'],
+ ['دين','دين وروحانيات','#0f7d6e','صلاه قران دعاء صيام رمضان عمره حج مسجد ذكر','الدين والصلاة والقرآن والدعاء والصيام والعمرة والذكر'],
+ ['ترفيه','ترفيه وهوايات','#b0408a','انمي لعبه العاب بلايستيشن كوره مباراه فلم مسلسل نتفلكس هوايه','الترفيه والهوايات والأنمي والألعاب والكورة والمباريات والأفلام والمسلسلات'],
+ ['سيارة','سيارة ومشاوير','#6b7280','سياره بترول ديزل صيانه زيت كفرات تاير وكاله مشوار','السيارة والصيانة والبترول والمشاوير والكفرات والتأمين'],
+ ['أكل','أكل وطبخ','#d9480f','اكل عشاء غداء فطور طبخ مطعم وجبه كنتاكي ماكدونالدز قهوه','الأكل والطبخ والمطاعم والعشاء والغداء والقهوة والوجبات'],
+ ['خواطر','خواطر ومشاعر','#a61e4d','حاس احس شعور زعلان فرحان مبسوط تعبان ضايق خاطر قلب حزن','خواطر ومشاعر وإحساس، فرحان أو زعلان أو متضايق، أشياء في القلب'],
+ ['بيت','بيت ومشتريات','#5c940d','بيت شقه اثاث غرفه اشتري سوق مشتريات اغراض','البيت والسكن والأثاث والمشتريات والأغراض والتسوق'],
+ ['ذات','تطوير الذات','#7048e8','عاده عادات روتين انضباط هدف اهداف تنظيم صباح','تطوير الذات والعادات والروتين والانضباط والأهداف وتنظيم الوقت']].map(([k,n,c,w,d])=>({k,n,c,w:w.split(' '),d}));
+S.ct=S.ct||[];S.thr=S.thr||.45;
+const CC=['#5b7cfa','#b0506a','#3a9a8a','#9a6a2a','#6a5ab0','#2a8a3a','#c2410c','#0e7490'];
+S.ct.forEach(t=>TOPICS.push({k:t.k,n:t.n,c:t.c,w:[],d:t.d,custom:1}));
+let TP=Object.fromEntries(TOPICS.map(t=>[t.k,t]));
+function autoTopic(ws){let best='',bs=0;for(const t of TOPICS){let s=0;for(const w of ws)for(const k of t.w)if(k.length<=3?w===k||w.startsWith(k):w.includes(k)||(w.length>=4&&k.startsWith(w)))s++;if(s>bs){bs=s;best=t.k}}return best}
+function grams(ws){const m=new Map(),add=g=>m.set(g,(m.get(g)||0)+1);ws.forEach(w=>{add('w:'+w);const x='<'+w+'>';for(let i=0;i+3<=x.length;i++)add(x.slice(i,i+3))});return m}
+const VC=new Map();let IDF=null;
+function info(i){let c=VC.get(i.id);if(!c||c.t!==i.text){const ws=words(i.text);c={t:i.text,v:grams(ws),a:autoTopic(ws)};VC.set(i.id,c)}return c}
+const topicOf=i=>i.topic!==undefined?i.topic:(i.at!==undefined&&vec(i))?i.at:info(i).a;
+function idf(){if(IDF)return IDF;const df=new Map();S.ideas.forEach(i=>info(i).v.forEach((_,g)=>df.set(g,(df.get(g)||0)+1)));const N=S.ideas.length+1;IDF=g=>Math.log(1+N/(1+(df.get(g)||0)));return IDF}
+function cos(a,b){const f=idf();let d=0,na=0,nb=0;a.forEach((x,g)=>{const w=f(g);na+=(x*w)**2;const y=b.get(g);if(y)d+=x*y*w*w});b.forEach((y,g)=>{nb+=(y*f(g))**2});return na&&nb?d/Math.sqrt(na*nb):0}
+const blocked=(a,b)=>(a.no||[]).includes(b.id)||(b.no||[]).includes(a.id);
+function kwRelated(i,k=4){const me=info(i),ta=topicOf(i);return S.ideas.filter(o=>o.id!==i.id&&!blocked(i,o)).map(o=>{let s=cos(me.v,info(o).v);if(ta&&ta===topicOf(o))s+=.12;return[o,s]}).filter(x=>x[1]>=.22).sort((a,b)=>b[1]-a[1]).slice(0,k)}
+
+/* الفهم الذكي: نموذج لغوي صغير يشتغل على الجهاز نفسه */
+const MODEL='Xenova/paraphrase-multilingual-MiniLM-L12-v2',LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',VKEY='bothoor.vec',QS=320;
+const hs=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h};
+const unit=a=>{let n=0;for(const x of a)n+=x*x;n=Math.sqrt(n)||1;for(let j=0;j<a.length;j++)a[j]/=n;return a};
+const V=new Map();
+try{const o=JSON.parse(localStorage.getItem(VKEY)||'{}');for(const id in o){const[b,h]=o[id],bin=atob(b),a=new Float32Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=((bin.charCodeAt(k)<<24)>>24)/QS;V.set(id,{v:unit(a),h})}}catch(e){}
+let tV;function saveV(){clearTimeout(tV);tV=setTimeout(()=>{try{const live=new Set(S.ideas.map(i=>i.id)),o={};V.forEach((x,id)=>{if(!live.has(id))return;let s='';for(const f of x.v)s+=String.fromCharCode(Math.max(-127,Math.min(127,Math.round(f*QS)))&255);o[id]=[btoa(s),x.h]});localStorage.setItem(VKEY,JSON.stringify(o))}catch(e){}},400)}
+function vec(i){if(i._v)return i._v;const x=V.get(i.id);return x&&x.h===hs(i.text)?x.v:null}
+const dot=(a,b)=>{let s=0;for(let k=0;k<a.length;k++)s+=a[k]*b[k];return s};
+const AI={ready:false,busy:false,ext:null,lab:new Map(),TV:null,err:''};
+async function emb(t){const o=await AI.ext(t.slice(0,800),{pooling:'mean',normalize:true});return unit(Float32Array.from(o.data))}
+function topicVecs(){if(AI.TV)return AI.TV;const m=new Map();TOPICS.forEach(t=>{const l=AI.lab.get(t.k);if(l)m.set(t.k,Float32Array.from(l,x=>x*2))});
+ S.ideas.forEach(i=>{const v=vec(i),k=i.topic!==undefined?i.topic:i.at,a=k&&m.get(k);if(v&&a)for(let j=0;j<a.length;j++)a[j]+=v[j]});m.forEach(unit);return AI.TV=m}
+function aiTopic(v){let k='',b=-1;topicVecs().forEach((a,t)=>{const s=dot(v,a);if(s>b){b=s;k=t}});return[k,b]}
+function shortName(t){return t.split(/\s+/).slice(0,3).join(' ').slice(0,24)}
+function addTopic(n,d,seed){const k='c'+uid(),c=CC[S.ct.length%CC.length];S.ct.push({k,n,c,d});TOPICS.push({k,n,c,w:[],d,custom:1});TP=Object.fromEntries(TOPICS.map(t=>[t.k,t]));if(seed)AI.lab.set(k,seed);AI.TV=null;return k}
+function classify(i){if(i.topic!==undefined)return;const v=vec(i);if(!v)return;const[k,s]=aiTopic(v);if(s>=.3){i.at=k;return}
+ const peer=S.ideas.find(o=>o!==i&&o.at===''&&o.topic===undefined&&vec(o)&&dot(v,vec(o))>=S.thr);
+ const kw=info(i).a;if(kw){i.at=kw;return}
+ if(peer){const sd=unit(Float32Array.from(v,(x,j)=>x+vec(peer)[j]));i.at=peer.at=addTopic(shortName(title(peer)),title(peer)+' — '+title(i),sd)}else i.at=''}
+const REL=new Map();
+function related(i,k=4){const v=vec(i);if(!v||!AI.lab.size&&!V.size)return kwRelated(i,k);
+ const key=i.id+':'+k;if(i.id!=='_cap'&&REL.has(key))return REL.get(key);
+ const ta=topicOf(i),r=S.ideas.filter(o=>o.id!==i.id&&!blocked(i,o)).map(o=>{const w=vec(o);if(!w)return[o,0];let s=dot(v,w);if(ta&&ta===topicOf(o))s+=.04;return[o,s]}).filter(x=>x[1]>=S.thr).sort((a,b)=>b[1]-a[1]).slice(0,k);
+ if(i.id!=='_cap')REL.set(key,r);return r}
+async function embedIdea(i){const t=i.text;V.set(i.id,{v:await emb(t),h:hs(t)});if(i.topic===undefined)delete i.at;REL.clear();AI.TV=null}
+async function backfill(){const todo=S.ideas.filter(i=>!vec(i)).sort((a,b)=>a.created-b.created);let n=0;
+ for(const i of todo){aiUI(`أفهم أفكارك… ${++n} من ${todo.length}`);await embedIdea(i)}
+ S.ideas.slice().sort((a,b)=>a.created-b.created).forEach(i=>{if(i.at===undefined)classify(i)});saveV();save()}
+async function aiLoad(user){if(AI.busy||AI.ready)return;AI.busy=true;AI.err='';aiUI('أجهّز المحرك…');
+ try{if(window.__bothoorMock)AI.ext=window.__bothoorMock;else{const T=await import(LIB);T.env.allowLocalModels=false;const fl={};
+  AI.ext=await T.pipeline('feature-extraction',MODEL,{dtype:'q8',progress_callback:p=>{if(p.status==='progress'&&p.total){fl[p.file]=[p.loaded,p.total];let a=0,b=0;for(const f in fl){a+=fl[f][0];b+=fl[f][1]}aiUI(`أنزّل النموذج… ${Math.round(a/1048576)} من ${Math.round(b/1048576)} ميجا`,a/b)}}})}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  aiUI('أتعرّف على المواضيع…');for(const t of TOPICS)AI.lab.set(t.k,await emb(t.n+': '+(t.d||t.n)));
+  AI.ready=true;S.ai=1;save();await backfill();AI.busy=false;render();aiUI();if(user)toast('الفهم الذكي شغّال')
+ }catch(e){AI.busy=false;AI.err=navigator.onLine===false?'أول تشغيل يحتاج نت. شغّل النت وجرّب مرة ثانية.':'ما قدرت أشغّل الفهم الذكي هنا، والتطبيق شغّال بالفهم البسيط. جرّب مرة ثانية.';aiUI();console.error(e)}}
+function aiUI(msg,frac){const c=$('aic'),busy=AI.busy;c.hidden=AI.ready&&!busy;
+ if(!c.hidden){$('aicT').textContent=busy?'أجهّز الفهم الذكي':'فعّل الفهم الذكي';$('aicBar').hidden=!busy;$('aicGo').hidden=busy;
+  if(busy){$('aicP').textContent=(msg||'لحظات…')+(S.ai?'':' خلك على النت لين يخلص.');if(frac!==undefined)$('aicBar').firstChild.style.width=Math.round(frac*100)+'%'}
+  else{$('aicP').textContent=AI.err||'بذور بيفهم معنى أفكارك، ويصنّفها حسب موضوعها، ويربط الجديد بالقديم تلقائياً، في أي موضوع. كله على جوالك وبدون نت. يحتاج تنزيل حوالي ١٤٠ ميجا مرة وحدة بس.';$('aicGo').textContent=AI.err?'حاول مرة ثانية':'فعّله الحين'}}
+ $('aiStat').textContent=AI.ready?`شغّال: فاهم ${S.ideas.filter(i=>vec(i)).length} فكرة، و${TOPICS.length} موضوع.`:busy?(msg||'يشتغل…'):'غير مفعّل.'}
 function ago(ts){const d=Math.floor((Date.now()-ts)/DAY);if(d<1)return'اليوم';if(d<2)return'أمس';if(d<30)return`قبل ${d} يوم`;return new Date(ts).toLocaleDateString('ar-OM',{day:'numeric',month:'long',year:'numeric'})}
 function rich(t){return esc(t).replace(/#([\p{L}\p{N}_]+)/gu,(m,g)=>`<button class="tg" data-tag="${g}">#${g}</button>`).replace(/\[\[([^\]\n]+)\]\]/g,(m,g)=>`<button class="lk" data-go="${g.trim()}">${g}</button>`)}
 
 function renderChips(){
  const c=[0,1,2,3].map(n=>S.ideas.filter(i=>i.stage===n).length);
  $('stages').innerHTML=`<button class="chip" data-st="-1" aria-pressed="${F.stage<0}">الكل <b>${S.ideas.length}</b></button>`+ST.map((s,n)=>`<button class="chip" data-st="${n}" aria-pressed="${F.stage===n}">${ico(n)}${s} <b>${c[n]}</b></button>`).join('');
+ const tc={};S.ideas.forEach(i=>{const t=topicOf(i);tc[t]=(tc[t]||0)+1});
+ const tk=[...TOPICS.map(t=>t.k),''].filter(k=>tc[k]);
+ $('topics').innerHTML=tk.map(k=>`<button class="chip" data-tp="${k}" aria-pressed="${F.topic===k}"><span class="tp" style="--c:${TP[k]?TP[k].c:'#8a958d'}">${TP[k]?esc(TP[k].n):'غير مصنّفة'}</span> <b>${tc[k]}</b></button>`).join('');
  const all={};S.ideas.forEach(i=>tagsOf(i.text).forEach(t=>all[t]=(all[t]||0)+1));
  const ks=Object.keys(all).sort((a,b)=>all[b]-all[a]);
  $('tags').innerHTML=ks.map(t=>`<button class="chip" data-tag="${esc(t)}" aria-pressed="${F.tag===t}">#${esc(t)} <b>${all[t]}</b></button>`).join('');
  $('tags').hidden=!ks.length;
 }
-function visible(){const q=F.q.trim();return S.ideas.filter(i=>(F.stage<0||i.stage===F.stage)&&(!F.tag||tagsOf(i.text).includes(F.tag))&&(!q||i.text.includes(q))).sort((a,b)=>b.updated-a.updated)}
+function visible(){const q=F.q.trim(),sc=i=>!q?0:(i.text.includes(q)?2:0)+(F.qv&&vec(i)?dot(F.qv,vec(i)):0);
+ return S.ideas.filter(i=>(F.stage<0||i.stage===F.stage)&&(F.topic===null||topicOf(i)===F.topic)&&(!F.tag||tagsOf(i.text).includes(F.tag))&&(!q||i.text.includes(q)||(F.qv&&vec(i)&&dot(F.qv,vec(i))>=S.thr-.08))).sort((a,b)=>q?sc(b)-sc(a):b.updated-a.updated)}
 function renderList(){
  const v=visible();
- $('list').innerHTML=v.length?v.map(i=>{const b=backOf(i).length;return`<article class="card" data-id="${i.id}"><button class="st" data-cy="${i.id}" title="المرحلة: ${ST[i.stage]} — اضغط للتقدّم" aria-label="المرحلة ${ST[i.stage]}">${ico(i.stage)}</button><div><div class="tx">${rich(i.text)}</div><div class="meta"><span>${ST[i.stage]}</span><span>${ago(i.created)}</span>${b?`<span>${b} فكرة تشير لها</span>`:''}</div></div></article>`}).join('')
+ $('list').innerHTML=v.length?v.map(i=>{const b=backOf(i).length,r=related(i).length,tk=topicOf(i);return`<article class="card" data-id="${i.id}"><button class="st" data-cy="${i.id}" title="المرحلة: ${ST[i.stage]} — اضغط للتقدّم" aria-label="المرحلة ${ST[i.stage]}">${ico(i.stage)}</button><div><div class="tx">${rich(i.text)}</div><div class="meta">${TP[tk]?`<span class="tp" style="--c:${TP[tk].c}">${esc(TP[tk].n)}</span>`:''}<span>${ST[i.stage]}</span><span>${ago(i.created)}</span>${r?`<span>↔ ${esc(title(related(i)[0][0]))}${r>1?` +${r-1}`:''}</span>`:''}${b?`<span>${b} فكرة تشير لها</span>`:''}</div></div></article>`}).join('')
  :`<div class="empty">${S.ideas.length?'ما في أفكار تطابق هذا الفلتر.':'حوضك فاضي. اكتب أول فكرة فوق، حتى لو كانت نصف فكرة.'}</div>`;
  $('samplenote').hidden=!S.ideas.some(i=>i.sample);
 }
@@ -183,15 +295,25 @@ function render(){renderChips();renderRevive();if(F.view==='list')renderList();e
 
 /* capture */
 const cap=$('cap');cap.value=S.draft||'';
-cap.addEventListener('input',()=>{S.draft=cap.value;save();cap.style.height='auto';cap.style.height=Math.max(118,cap.scrollHeight)+'px'});
-function plant(){const t=cap.value.trim();if(!t){cap.focus();return}const n=Date.now();S.ideas.unshift({id:uid(),text:t,stage:0,created:n,updated:n});cap.value='';S.draft='';save();render();const el=document.querySelector('.card');el&&el.classList.add('grow');$('caphint').textContent='انزرعت. اكتب اللي بعدها.';cap.focus()}
+let te,eseq=0;async function echo(){const t=cap.value.trim(),el=$('echo');if(t.length<6){el.hidden=true;return}
+ const tmp={id:'_cap',text:t},my=++eseq;let tk;
+ if(AI.ready){const v=await emb(t);if(my!==eseq)return;tmp._v=v;const[k,sc]=aiTopic(v);tk=sc>=.3?k:''}else tk=info(tmp).a;
+ const r=related(tmp,3);VC.delete('_cap');
+ if(!r.length&&!tk){el.hidden=true;return}
+ el.hidden=false;el.innerHTML=(TP[tk]?`<span class="tp" style="--c:${TP[tk].c}">بتنحفظ في: ${esc(TP[tk].n)}</span>`:'')+(r.length?`<div>يذكّرني بـ:</div>`+r.map(([o])=>`<button data-open="${o.id}">${esc(title(o))}</button>`).join(''):'')}
+$('echo').onclick=e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)};
+cap.addEventListener('input',()=>{clearTimeout(te);te=setTimeout(echo,AI.ready?650:300);S.draft=cap.value;save();cap.style.height='auto';cap.style.height=Math.max(118,cap.scrollHeight)+'px'});
+async function plant(){const t=cap.value.trim();if(!t){cap.focus();return}eseq++;const n=Date.now(),it={id:uid(),text:t,stage:0,created:n,updated:n};S.ideas.unshift(it);cap.value='';S.draft='';$('echo').hidden=true;save();render();const el=document.querySelector('.card');el&&el.classList.add('grow');
+ if(AI.ready){try{await embedIdea(it);classify(it);saveV();save();render()}catch(e){}}
+ const tk=topicOf(it),r=related(it);$('caphint').textContent='انزرعت'+(TP[tk]?` في «${TP[tk].n}»`:'')+(r.length?` وارتبطت بـ «${title(r[0][0])}»`+(r.length>1?` و${r.length-1} غيرها`:''):'')+'. اكتب اللي بعدها.';cap.focus()}
 $('plant').onclick=plant;
 cap.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();plant()}});
 
 /* filters */
 $('stages').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;F.stage=+b.dataset.st;render()};
+$('topics').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;F.topic=F.topic===b.dataset.tp?null:b.dataset.tp;render()};
 $('tags').onclick=e=>{const b=e.target.closest('[data-tag]');if(!b)return;F.tag=F.tag===b.dataset.tag?'':b.dataset.tag;render()};
-$('q').oninput=e=>{F.q=e.target.value;renderList()};
+let tq,qseq=0;$('q').oninput=e=>{F.q=e.target.value;F.qv=null;renderList();clearTimeout(tq);const q=F.q.trim(),my=++qseq;if(AI.ready&&q.length>=3)tq=setTimeout(async()=>{const v=await emb(q);if(my===qseq){F.qv=v;renderList()}},450)};
 function setView(v){F.view=v;$('vList').setAttribute('aria-pressed',v==='list');$('vMap').setAttribute('aria-pressed',v==='map');$('list').hidden=v!=='list';$('mapv').hidden=v!=='map';render()}
 $('vList').onclick=()=>setView('list');$('vMap').onclick=()=>setView('map');
 
@@ -212,14 +334,19 @@ function edSide(){
  $('edTitle').textContent=title(cur);
  const b=backOf(cur);$('edBack').innerHTML=b.length?b.map(o=>`<button class="lk" data-go="${esc(title(o))}">${esc(title(o))}</button>`).join(' · '):'لا شي بعد.';
  $('edLink').innerHTML='<option value="">+ اربط بفكرة…</option>'+S.ideas.filter(o=>o!==cur).map(o=>`<option>${esc(title(o))}</option>`).join('');
+ const a=(cur.at!==undefined&&vec(cur))?cur.at:info(cur).a;$('edTopic').innerHTML=`<option value="auto">تلقائي${TP[a]?': '+esc(TP[a].n):': غير مصنّفة'}</option>`+TOPICS.map(t=>`<option value="${t.k}">${esc(t.n)}</option>`).join('')+`<option value="">غير مصنّفة</option><option value="new">+ موضوع جديد…</option>`;$('edNewRow').hidden=true;$('edTopic').value=cur.topic===undefined?'auto':cur.topic;
+ const r=related(cur,6);$('edRel').innerHTML=r.length?r.map(([o])=>`<span><button class="go" data-open="${o.id}">${esc(title(o))}</button><button class="x" data-no="${o.id}" aria-label="فك الارتباط">×</button></span>`).join(''):'ما لقيت فكرة قريبة من سياقها للحين.';
  $('edDates').textContent=`زُرعت ${ago(cur.created)} · آخر تعديل ${ago(cur.updated)}`}
-function open(id){cur=S.ideas.find(i=>i.id===id);if(!cur)return;cur.seen=Date.now();save();$('et').value=cur.text;edStages();edSide();$('ov').classList.add('on');setTimeout(()=>$('et').focus(),50)}
-function close(){if(!cur)return;if(!cur.text.trim()){S.ideas=S.ideas.filter(i=>i!==cur);save()}cur=null;$('ov').classList.remove('on');render()}
+function open(id){cur=S.ideas.find(i=>i.id===id);if(!cur)return;cur._t0=cur.text;cur.seen=Date.now();save();$('et').value=cur.text;edStages();edSide();$('ov').classList.add('on');setTimeout(()=>$('et').focus(),50)}
+function close(){if(!cur)return;const c=cur,changed=c._t0!==c.text;delete c._t0;if(!c.text.trim()){S.ideas=S.ideas.filter(i=>i!==c);save()}else if(changed&&AI.ready)embedIdea(c).then(()=>{classify(c);saveV();save();render()});cur=null;$('ov').classList.remove('on');render()}
 $('et').oninput=e=>{cur.text=e.target.value;cur.updated=Date.now();delete cur.sample;save();$('edTitle').textContent=title(cur)};
 $('et').onblur=()=>cur&&edSide();
 $('edStages').onclick=e=>{const b=e.target.closest('[data-es]');if(!b)return;cur.stage=+b.dataset.es;cur.updated=Date.now();save();edStages()};
 $('edLink').onchange=e=>{const v=e.target.value;if(!v)return;const ta=$('et'),p=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,p)+`[[${v}]]`+ta.value.slice(p);ta.dispatchEvent(new Event('input'));edSide()};
 $('edBack').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const n=b.dataset.go;close();go(n)}};
+$('edTopic').onchange=e=>{const v=e.target.value;if(v==='new'){$('edNewRow').hidden=false;$('edNew').value='';$('edNew').focus();return}if(v==='auto'){delete cur.topic;delete cur.at;classify(cur)}else cur.topic=v;save();edSide();if(AI.ready&&v!=='auto')toast('تمام، وبتعلّم من هذا التصنيف')};
+$('edNewOk').onclick=()=>{const n=$('edNew').value.trim();if(!n)return;const k=addTopic(n,n+': '+title(cur),vec(cur));cur.topic=k;save();edSide();if(AI.ready)emb(n).then(l=>{AI.lab.set(k,unit(Float32Array.from(l,(x,j)=>x+(vec(cur)||l)[j])));AI.TV=null})};
+$('edRel').onclick=e=>{const x=e.target.closest('[data-no]');if(x){(cur.no=cur.no||[]).push(x.dataset.no);save();edSide();toast('فكّيت الارتباط');return}const g=e.target.closest('[data-open]');if(g){const id=g.dataset.open;close();open(id)}};
 $('edClose').onclick=close;
 $('ov').onclick=e=>{if(e.target===$('ov'))close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -236,32 +363,38 @@ function drawMap(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
  const N=S.ideas.slice(0,90),ix=new Map(N.map((i,k)=>[title(i),k])),E=[];
  N.forEach((i,k)=>linksOf(i.text).forEach(l=>{const j=ix.get(l);if(j!==undefined&&j!==k)E.push([k,j])}));
- const deg=N.map(()=>0);E.forEach(([a,b])=>{deg[a]++;deg[b]++});
+ const key=(a,b)=>a<b?a+'-'+b:b+'-'+a,seen=new Set(E.map(([a,b])=>key(a,b))),ids=new Map(N.map((i,k)=>[i.id,k])),A=[];
+ N.forEach((i,k)=>related(i,3).forEach(([o])=>{const j=ids.get(o.id);if(j!==undefined&&!seen.has(key(k,j))){seen.add(key(k,j));A.push([k,j])}}));
+ const ALL=E.concat(A);
+ const deg=N.map(()=>0);ALL.forEach(([a,b])=>{deg[a]++;deg[b]++});
  const R=Math.min(W,H)*.35,P=N.map((_,k)=>({x:W/2+R*Math.cos(k*2.4),y:H/2+R*Math.sin(k*2.4),vx:0,vy:0}));
  for(let it=0;it<260;it++){
   for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){let dx=P[a].x-P[b].x,dy=P[a].y-P[b].y,d2=dx*dx+dy*dy+.01,f=2600/d2,d=Math.sqrt(d2);dx/=d;dy/=d;P[a].vx+=dx*f;P[a].vy+=dy*f;P[b].vx-=dx*f;P[b].vy-=dy*f}
-  E.forEach(([a,b])=>{const dx=P[b].x-P[a].x,dy=P[b].y-P[a].y,d=Math.hypot(dx,dy)||1,f=(d-110)*.03;P[a].vx+=dx/d*f;P[a].vy+=dy/d*f;P[b].vx-=dx/d*f;P[b].vy-=dy/d*f});
+  ALL.forEach(([a,b])=>{const dx=P[b].x-P[a].x,dy=P[b].y-P[a].y,d=Math.hypot(dx,dy)||1,f=(d-110)*.03;P[a].vx+=dx/d*f;P[a].vy+=dy/d*f;P[b].vx-=dx/d*f;P[b].vy-=dy/d*f});
   P.forEach(p=>{p.vx+=(W/2-p.x)*.004;p.vy+=(H/2-p.y)*.004;p.x=Math.max(40,Math.min(W-40,p.x+p.vx*.5));p.y=Math.max(30,Math.min(H-44,p.y+p.vy*.5));p.vx*=.6;p.vy*=.6})}
  const col=['var(--s0)','var(--s1)','var(--s2)','var(--s3)'],small=W<520;
- svg.innerHTML=E.map(([a,b])=>`<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="var(--green)" stroke-opacity=".45" stroke-width="1.6"/>`).join('')+
+ svg.innerHTML=E.map(([a,b])=>`<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="var(--green)" stroke-opacity=".55" stroke-width="1.8"/>`).join('')+A.map(([a,b])=>`<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="4 4"/>`).join('')+
  N.map((i,k)=>{const r=7+Math.min(deg[k],5)*2,t=title(i),lab=t.length>14?t.slice(0,13)+'…':t,show=!small||deg[k]>0;
-  return`<g data-id="${i.id}" style="cursor:pointer" opacity="${deg[k]?1:.55}"><circle cx="${P[k].x}" cy="${P[k].y}" r="${r+10}" fill="transparent"/><circle cx="${P[k].x}" cy="${P[k].y}" r="${r}" fill="${col[i.stage]}" stroke="var(--card)" stroke-width="2"/>${show?`<text x="${P[k].x}" y="${P[k].y+r+15}" text-anchor="middle" font-size="12" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${esc(lab)}</text>`:''}</g>`}).join('');
- $('mapmsg').textContent=!N.length?'ازرع أفكار أول، وبتظهر هنا.':E.length?'كل دائرة فكرة، ولونها مرحلتها. الخيوط روابط [[…]] بينها.':'اكتب [[اسم فكرة]] داخل أي فكرة لتربطها، وبتظهر الخيوط هنا.'}
+  return`<g data-id="${i.id}" style="cursor:pointer" opacity="${deg[k]?1:.55}"><circle cx="${P[k].x}" cy="${P[k].y}" r="${r+10}" fill="transparent"/><circle cx="${P[k].x}" cy="${P[k].y}" r="${r}" fill="${TP[topicOf(i)]?TP[topicOf(i)].c:col[i.stage]}" stroke="var(--card)" stroke-width="2"/>${show?`<text x="${P[k].x}" y="${P[k].y+r+15}" text-anchor="middle" font-size="12" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${esc(lab)}</text>`:''}</g>`}).join('');
+ $('mapmsg').textContent=!N.length?'ازرع أفكار أول، وبتظهر هنا.':ALL.length?'كل دائرة فكرة ولونها موضوعها. الخط المتصل ربط بيدك [[…]]، والمتقطع ربط تلقائي من المعنى.':'لما تتشابه أفكارك أو تربطها بـ [[…]]، بتظهر الخيوط هنا.'}
 const ro=new ResizeObserver(()=>F.view==='map'&&drawMap());ro.observe($('fig'));
 svg.onclick=e=>{const g=e.target.closest('[data-id]');if(g)open(g.dataset.id)};
 
 /* backup */
-const dump=()=>JSON.stringify({app:'bothoor',v:1,at:new Date().toISOString(),ideas:S.ideas});
+const dump=()=>JSON.stringify({app:'bothoor',v:2,at:new Date().toISOString(),ideas:S.ideas.map(({_v,_t0,...r})=>r),topics:S.ct});
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());toast('انسخت كل الأفكار')}catch(e){$('bPaste').value=dump();$('bPaste').select();toast('حدد النص في المربع وانسخه')}};
 $('bDown').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download='bothoor-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('التنزيل غير متاح هنا، استخدم النسخ')}};
-function merge(txt){try{const d=JSON.parse(txt),arr=Array.isArray(d)?d:d.ideas;if(!Array.isArray(arr))throw 0;const have=new Set(S.ideas.map(i=>i.id));let n=0;arr.forEach(i=>{if(i&&typeof i.text==='string'&&!have.has(i.id)){S.ideas.push({id:String(i.id||uid()),text:i.text,stage:Math.min(3,Math.max(0,+i.stage||0)),created:+i.created||Date.now(),updated:+i.updated||Date.now()});n++}});save();render();toast(`انضافت ${n} فكرة`)}catch(e){toast('النص ما هو نسخة احتياطية صحيحة')}}
+function merge(txt){try{const d=JSON.parse(txt),arr=Array.isArray(d)?d:d.ideas;if(!Array.isArray(arr))throw 0;const have=new Set(S.ideas.map(i=>i.id));let n=0;(d.topics||[]).forEach(t=>{if(t&&t.k&&!TP[t.k]&&typeof t.n==='string'){S.ct.push({k:String(t.k),n:t.n,c:String(t.c||CC[0]).replace(/[^#\w]/g,''),d:String(t.d||t.n)});TOPICS.push({k:String(t.k),n:t.n,c:S.ct[S.ct.length-1].c,w:[],d:String(t.d||t.n),custom:1})}});TP=Object.fromEntries(TOPICS.map(t=>[t.k,t]));arr.forEach(i=>{if(i&&typeof i.text==='string'&&!have.has(i.id)){S.ideas.push({id:String(i.id||uid()),text:i.text,stage:Math.min(3,Math.max(0,+i.stage||0)),created:+i.created||Date.now(),updated:+i.updated||Date.now(),...(typeof i.topic==='string'&&TP[i.topic]?{topic:i.topic}:{})});n++}});save();render();if(AI.ready)backfill().then(render);toast(`انضافت ${n} فكرة`)}catch(e){toast('النص ما هو نسخة احتياطية صحيحة')}}
 $('bImport').onclick=()=>merge($('bPaste').value);
 $('bFileBtn').onclick=()=>$('bFile').click();
 $('bFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(merge)};
 
+$('aicGo').onclick=()=>aiLoad(true);
+$('thr').value=S.thr;$('thr').oninput=e=>{S.thr=+e.target.value;save();render()};
+$('reclass').onclick=()=>{if(!AI.ready){toast('فعّل الفهم الذكي أول');return}S.ideas.forEach(i=>{if(i.topic===undefined)delete i.at});S.ideas.slice().sort((a,b)=>a.created-b.created).forEach(classify);save();render();toast('رتّبت التصنيفات من جديد')};
 if(!canStore)$('warn').style.display='block';
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-render();
+render();aiUI();if(S.ai)aiLoad(false);
 }
 </script>
 </body>
