@@ -257,7 +257,7 @@ function stem(w){if(/^[a-z0-9]+$/.test(w))return w.length>4?w.replace(/(ing|ed|e
  if(w.length>4&&/^[وف]/.test(w))w=w.slice(1);
  for(const s of['ات','ون','ين','ها','هم','نا','كم','ه','ي','ت'])if(w.endsWith(s)&&w.length-s.length>=3){w=w.slice(0,-s.length);break}
  return w}
-const toks=t=>t.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(w=>[w,norm(w)]).filter(([,n])=>n.length>1&&!STOP.has(n)).map(([w,n])=>[w,stem(n)]).filter(([,s])=>s.length>1&&!STOP.has(s));
+const toks=t=>t.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean).map(w=>[w,norm(w)]).filter(([,n])=>n.length>1&&!STOP.has(n)).map(([w,n])=>[w,stem(n)]).filter(([,s])=>s.length>1&&!STOP.has(s));
 function grams(ws){const m=new Map(),add=g=>m.set(g,(m.get(g)||0)+1);ws.forEach(w=>{add('w:'+w);const x='<'+w+'>';for(let i=0;i+3<=x.length;i++)add(x.slice(i,i+3))});return m}
 const VC=new Map();let IDF=null;
 function info(i){let c=VC.get(i.id);if(!c||c.t!==i.text){c={t:i.text,v:grams(toks(i.text).map(x=>x[1]))};VC.set(i.id,c)}return c}
